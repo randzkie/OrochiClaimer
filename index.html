@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orochi Network — All-in-One Dashboard</title>
+<title>Orochi Network — Claim Recovery Tool</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-:root{--bg:#06070b;--bg2:#0c0e17;--card:#10131e80;--border:#1a1e35;--fg:#e2e4f0;--muted:#5a5f7e;--accent:#00e89d;--accent2:#00c9ff;--danger:#ff4d6a;--warning:#ffb84d;--gold:#f5c842;}
+:root{--bg:#06070b;--bg2:#0c0e17;--card:#10131e80;--border:#1a1e35;--fg:#e2e4f0;--muted:#5a5f7e;--accent:#00e89d;--accent2:#00c9ff;--danger:#ff4d6a;--warning:#ffb84d;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden;}
 .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
@@ -19,7 +19,6 @@ body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg)
 .g{background:var(--card);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(20px);}
 .inp{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--fg);font-family:'JetBrains Mono',monospace;font-size:12px;width:100%;outline:none;transition:all .25s;}
 .inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,232,157,.08);}
-.inp::placeholder{color:var(--muted);}
 .btn-s{background:transparent;color:var(--accent);font-weight:600;border:1.5px solid rgba(0,232,157,.3);border-radius:10px;padding:10px 20px;cursor:pointer;transition:all .25s;font-family:'Space Grotesk',sans-serif;font-size:14px;}
 .btn-s:hover{background:rgba(0,232,157,.08);}
 .btn-s:disabled{opacity:.3;cursor:not-allowed;}
@@ -27,50 +26,33 @@ body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg)
 .btn-big:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(0,232,157,.3);}
 .btn-big:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none;}
 .mono{font-family:'JetBrains Mono',monospace;}
-.alink{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);cursor:pointer;}.alink:hover{color:var(--accent);}
+.alink{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);cursor:pointer;word-break:break-all;}
 .toast-box{position:fixed;top:20px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
-.toast{padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;max-width:440px;word-break:break-all;border:1px solid;pointer-events:auto;animation:tIn .4s ease,tOut .4s ease 4.6s forwards;}
+.toast{padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;max-width:440px;word-break:break-all;border:1px solid;pointer-events:auto;animation:tIn .4s ease,tOut .4s ease 5s forwards;}
 .toast.ok{background:rgba(0,232,157,.08);color:var(--accent);border-color:rgba(0,232,157,.25);}
 .toast.err{background:rgba(255,77,106,.08);color:var(--danger);border-color:rgba(255,77,106,.25);}
 .toast.inf{background:rgba(0,201,255,.08);color:var(--accent2);border-color:rgba(0,201,255,.25);}
 @keyframes tIn{from{transform:translateX(100px);opacity:0;}to{transform:translateX(0);opacity:1;}}
-@keyframes tOut{from{opacity:1;}to{opacity:0;transform:translateY(-10px);}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.5;}}
-.spin{width:18px;height:18px;border:2.5px solid transparent;border-top-color:currentColor;border-radius:50%;animation:sp .6s linear infinite;display:inline-block;vertical-align:middle;}
+@keyframes tOut{to{opacity:0;transform:translateY(-10px);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.spin{width:16px;height:16px;border:2.5px solid transparent;border-top-color:currentColor;border-radius:50%;animation:sp .6s linear infinite;display:inline-block;vertical-align:middle;}
 @keyframes sp{to{transform:rotate(360deg);}}
-.dc{border-radius:12px;padding:14px;border:1px solid;animation:fadeUp .35s ease;margin-bottom:10px;}
-.dc-ok{background:rgba(0,232,157,.06);border-color:rgba(0,232,157,.2);}
-.dc-w{background:rgba(255,184,77,.06);border-color:rgba(255,184,77,.2);}
-.dc-e{background:rgba(255,77,106,.06);border-color:rgba(255,77,106,.2);}
-.dc-i{background:rgba(0,201,255,.06);border-color:rgba(0,201,255,.2);}
-.di{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
-.dc-ok .di{background:rgba(0,232,157,.15);color:var(--accent);}
-.dc-w .di{background:rgba(255,184,77,.15);color:var(--warning);}
-.dc-e .di{background:rgba(255,77,106,.15);color:var(--danger);}
-.dc-i .di{background:rgba(0,201,255,.15);color:var(--accent2);}
-.cb{background:#080910;border:1px solid var(--border);border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);white-space:pre-wrap;word-break:break-all;line-height:1.4;max-height:180px;overflow-y:auto;}
-.tbl{width:100%;border-collapse:collapse;font-size:12px;}
-.tbl th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--border);color:var(--muted);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;}
-.tbl td{padding:7px 8px;border-bottom:1px solid rgba(26,30,53,.5);vertical-align:top;}
-.wo{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;cursor:pointer;border:1.5px solid var(--border);transition:all .25s;background:var(--card);margin-bottom:10px;}
-.wo:hover{border-color:var(--accent);background:rgba(0,232,157,.04);}
-.wo .wi{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.dc{border-radius:12px;padding:13px;border:1px solid;margin-bottom:10px;}
+.dc-ok{background:rgba(0,232,157,.06);border-color:rgba(0,232,157,.25);}
+.dc-w{background:rgba(255,184,77,.06);border-color:rgba(255,184,77,.25);}
+.dc-e{background:rgba(255,77,106,.06);border-color:rgba(255,77,106,.25);}
+.dc-i{background:rgba(0,201,255,.06);border-color:rgba(0,201,255,.25);}
+.cb{background:#080910;border:1px solid var(--border);border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);white-space:pre-wrap;word-break:break-all;line-height:1.5;max-height:200px;overflow-y:auto;}
+.wo{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;cursor:pointer;border:1.5px solid var(--border);margin-bottom:10px;background:var(--card);}
+.wo:hover{border-color:var(--accent);}
+.wo .wi{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
 .mo{position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;}
-.mb{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px;max-width:400px;width:90%;animation:slideUp .3s ease;}
-@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
-.pbar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:8px;}
-.pfill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .3s;}
-.tab-bar{display:flex;gap:4px;background:var(--bg2);border-radius:14px;padding:4px;border:1px solid var(--border);flex-wrap:wrap;}
-.tab-b{padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .25s;font-family:'Space Grotesk',sans-serif;white-space:nowrap;}
-.tab-b:hover{color:var(--fg);}
-.tab-b.on{background:rgba(0,232,157,.1);color:var(--accent);}
-.tp{display:none;}.tp.on{display:block;animation:fadeUp .3s ease;}
+.mb{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:26px;max-width:400px;width:90%;}
 .step-b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-weight:700;font-size:10px;flex-shrink:0;}
-.step-d{background:rgba(0,232,157,.15);color:var(--accent);border:1.5px solid rgba(0,232,157,.4);}
-.step-a{background:rgba(0,201,255,.1);color:var(--accent2);border:1.5px solid rgba(0,201,255,.4);animation:pulse 2s ease-in-out infinite;}
+.step-d{background:rgba(0,232,157,.15);color:var(--accent);}
+.step-a{background:rgba(0,201,255,.12);color:var(--accent2);animation:pulse 1.5s infinite;}
 .step-p{background:var(--bg2);color:var(--muted);border:1.5px solid var(--border);}
-@media(max-width:768px){.tab-b{padding:8px 12px;font-size:11px;}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 </style>
 </head>
 <body>
@@ -80,546 +62,358 @@ body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--fg)
 <div class="wrap">
 
 <header style="position:sticky;top:0;z-index:50;background:rgba(6,7,11,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
     <div class="flex items-center gap-3">
-      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#06070b;">ON</div>
-      <div><div class="font-bold" style="line-height:1.1;">Orochi Network</div><div style="font-size:10px;color:var(--muted);letter-spacing:1.5px;">ALL-IN-ONE DASHBOARD</div></div>
+      <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#06070b;">ON</div>
+      <div><div class="font-bold">Orochi Network</div><div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;">CLAIM RECOVERY TOOL</div></div>
     </div>
-    <div class="flex items-center gap-3">
-      <div id="sB" style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(255,77,106,.1);color:var(--danger);border:1px solid rgba(255,77,106,.25);"><span style="width:5px;height:5px;border-radius:50%;background:var(--danger);"></span><span id="sT">Disconnected</span></div>
-      <button class="btn-s" id="nc" onclick="owm()" style="padding:8px 16px;font-size:13px;"><i class="fa-solid fa-wallet" style="margin-right:4px;"></i>Connect</button>
-    </div>
-  </div>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3 overflow-x-auto">
-    <div class="tab-bar" id="mainTabs">
-      <button class="tab-b on" data-t="claim" onclick="swTab('claim')"><i class="fa-solid fa-parachute-box" style="margin-right:4px;"></i>Claim</button>
-      <button class="tab-b" data-t="vesting" onclick="swTab('vesting')"><i class="fa-solid fa-lock-open" style="margin-right:4px;"></i>Vesting</button>
-      <button class="tab-b" data-t="discovery" onclick="swTab('discovery')"><i class="fa-solid fa-satellite-dish" style="margin-right:4px;"></i>Discovery</button>
-      <button class="tab-b" data-t="scanner" onclick="swTab('scanner')"><i class="fa-solid fa-radar" style="margin-right:4px;"></i>Scanner</button>
-      <button class="tab-b" data-t="token" onclick="swTab('token')"><i class="fa-solid fa-coins" style="margin-right:4px;"></i>Token</button>
+    <div class="flex items-center gap:8px;gap:3;">
+      <div id="sB" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(255,77,106,.1);color:var(--danger);border:1px solid rgba(255,77,106,.25);"><span style="width:5px;height:5px;border-radius:50%;background:var(--danger);"></span><span id="sT">Disconnected</span></div>
+      <button class="btn-s" id="nc" onclick="owm()" style="padding:8px 16px;font-size:13px;">Connect</button>
     </div>
   </div>
 </header>
 
-<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+<main class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
 
-<!-- CLAIM TAB -->
-<div class="tp on" id="p-claim">
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-    <div class="lg:col-span-2">
-      <div class="g p-6" style="border-radius:20px;border:1.5px solid rgba(0,232,157,.15);background:linear-gradient(170deg,rgba(0,232,157,.04) 0%,var(--card) 40%,rgba(0,201,255,.03) 100%);">
-        <div style="font-size:10px;color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;"><i class="fa-solid fa-parachute-box" style="margin-right:4px;"></i>Airdrop Claim</div>
-        <h2 style="font-size:24px;font-weight:800;margin-bottom:4px;">One-Click Claim</h2>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:14px;">Challenge -&gt; Sign -&gt; Proof -&gt; Claim. Automated.</p>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-          <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="c1">1</div><span style="font-size:10px;font-weight:600;">Challenge</span></div>
-          <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;align-self:center;"></i>
-          <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="c2">2</div><span style="font-size:10px;font-weight:600;">Sign</span></div>
-          <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;align-self:center;"></i>
-          <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="c3">3</div><span style="font-size:10px;font-weight:600;">Proof</span></div>
-          <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;align-self:center;"></i>
-          <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="c4">4</div><span style="font-size:10px;font-weight:600;">Claim</span></div>
-        </div>
-        <div id="claimSt" style="display:none;margin-bottom:12px;"></div>
-        <div id="claimTimer" style="display:none;margin-bottom:12px;"></div>
-        <div id="claimLog" style="display:none;margin-bottom:12px;"></div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-big" id="claimBtn" onclick="oneClickClaim()" disabled><i class="fa-solid fa-parachute-box" style="margin-right:6px;"></i>Claim Airdrop</button>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="g p-5 mb-4"><div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">Your Status</div><div id="claimInfo"><span style="color:var(--muted);font-size:13px;">Connect wallet</span></div></div>
-      <div class="g p-5 mb-4">
-        <div style="font-size:11px;font-weight:700;color:var(--accent2);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Airdrop Contract</div>
-        <input class="inp" id="adAddr" placeholder="0x... airdrop address" value="0x0E4EB875eBa6E4B0e4A36C2A7e4f810d16f8b2767"/>
-        <div style="font-size:10px;color:var(--muted);margin-top:4px;">Required. Verify in Scanner tab.</div>
-      </div>
-      <div class="g p-5" style="font-size:11px;color:var(--muted);line-height:1.5;">
-        <div style="font-weight:700;color:var(--warning);margin-bottom:6px;">How It Works</div>
-        <div>1. API gives challenge string<br>2. You sign with wallet<br>3. API returns operator proof<br>4. Submit proof to contract<br><br>Proof expires in 5 minutes.</div>
-      </div>
-    </div>
+<!-- ALLOCATION -->
+<div class="g p-5 mb-4">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="font-weight:700;font-size:15px;"><i class="fa-solid fa-chart-pie" style="color:var(--accent);margin-right:6px;"></i>Your Airdrop Allocation</div>
+    <button class="btn-s" onclick="loadAvail()" style="padding:5px 14px;font-size:11px;" id="avBtn">Refresh</button>
+  </div>
+  <div id="avBody"><span style="color:var(--muted);font-size:13px;">Connect wallet to load from /checkAvailability</span></div>
+</div>
+
+<!-- CLAIM -->
+<div class="g p-6 mb-4" style="border:1.5px solid rgba(0,232,157,.15);background:linear-gradient(170deg,rgba(0,232,157,.04),var(--card));">
+  <div style="font-size:10px;color:var(--accent);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">One-Click Claim</div>
+  <h2 style="font-size:20px;font-weight:800;margin-bottom:12px;">Challenge → Sign → Proof → Claim</h2>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;" id="steps">
+    <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="st1">1</div><span style="font-size:10px;font-weight:600;">Challenge</span></div>
+    <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;"></i>
+    <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="st2">2</div><span style="font-size:10px;font-weight:600;">Sign</span></div>
+    <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;"></i>
+    <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="st3">3</div><span style="font-size:10px;font-weight:600;">Proof</span></div>
+    <i class="fa-solid fa-arrow-right" style="color:var(--border);font-size:8px;"></i>
+    <div style="display:flex;align-items:center;gap:4px;"><div class="step-b step-p" id="st4">4</div><span style="font-size:10px;font-weight:600;">Claim</span></div>
+  </div>
+  <div id="cStatus" style="display:none;margin-bottom:10px;"></div>
+  <div id="cTimer" style="display:none;margin-bottom:10px;"></div>
+  <div id="cLog" style="display:none;margin-bottom:10px;"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="btn-big" id="claimBtn" onclick="oneClick()" disabled><i class="fa-solid fa-parachute-box" style="margin-right:6px;"></i>Claim Now</button>
   </div>
 </div>
 
-<!-- VESTING TAB -->
-<div class="tp" id="p-vesting">
-  <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Vesting Schedules</h2>
-  <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Direct on-chain claim. No API or proof needed. Run Discovery first to load.</p>
-  <div id="vestList"><div class="dc dc-i">Run Discovery tab first to find your vesting schedules.</div></div>
-</div>
-
-<!-- DISCOVERY TAB -->
-<div class="tp" id="p-discovery">
-  <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Contract Discovery</h2>
-  <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Starts from ONToken -&gt; finds VestingMain -&gt; scans all sub-contracts for your address.</p>
-  <div class="g p-5 mb-5">
-    <div style="font-size:13px;font-weight:700;margin-bottom:8px;"><i class="fa-solid fa-satellite-dish" style="color:var(--accent);margin-right:6px;"></i>Entry Point: ONToken</div>
-    <div class="alink" style="margin-bottom:12px;" onclick="cp('0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d')">0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d</div>
-    <button class="btn-big" id="discBtn" onclick="runDiscovery()" disabled><i class="fa-solid fa-satellite-dish" style="margin-right:6px;"></i>Discover All</button>
+<!-- CONFIG + MANUAL -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" class="configs">
+  <div class="g p-5">
+    <div style="font-weight:700;font-size:13px;margin-bottom:8px;"><i class="fa-solid fa-gear" style="color:var(--accent2);margin-right:5px;"></i>Contracts</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Airdrop Contract <span style="color:var(--warning);">(verify muna!)</span></div>
+    <input class="inp" id="adAddr" value="0x0E4EB875eBa6E4B0e4A36C2A7e4f810d16f8b2767" style="margin-bottom:8px;"/>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:3px;">Token Contract</div>
+    <input class="inp" id="tkAddr" value="0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d" style="margin-bottom:8px;"/>
+    <button class="btn-s" onclick="verifyAD()" style="font-size:12px;padding:8px 16px;"><i class="fa-solid fa-check-double" style="margin-right:4px;"></i>Verify Airdrop Contract</button>
+    <div id="vRes" style="display:none;margin-top:8px;"></div>
   </div>
-  <div id="discRes" style="display:none;"></div>
-</div>
-
-<!-- SCANNER TAB -->
-<div class="tp" id="p-scanner">
-  <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">API &amp; Contract Scanner</h2>
-  <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Brute-force API endpoints with CORS proxies, find contracts on BscScan, verify candidate addresses.</p>
-  <div class="tab-bar mb-5" style="display:inline-flex;" id="scTabs">
-    <button class="tab-b on" data-t="sc-api" onclick="swSub('sc','api')">API Scanner</button>
-    <button class="tab-b" data-t="sc-bsc" onclick="swSub('sc','bsc')">BscScan</button>
-    <button class="tab-b" data-t="sc-verify" onclick="swSub('sc','verify')">Verify</button>
-  </div>
-
-  <div id="sc-api" class="tp on">
-    <div class="g p-5">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">API Endpoint Scanner</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">API Base URL</label><input class="inp" id="apiBase" value="https://tge.orochi.network/api/v1"/></div>
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Your Address</label><input class="inp" id="scanAddr" placeholder="0x..."/></div>
-      </div>
-      <div style="margin-bottom:10px;">
-        <label style="font-size:10px;color:var(--muted);display:block;margin-bottom:4px;">CORS Proxies</label>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px;">
-          <label style="cursor:pointer;"><input type="checkbox" id="px0" checked/> Direct</label>
-          <label style="cursor:pointer;"><input type="checkbox" id="px1" checked/> corsproxy.io</label>
-          <label style="cursor:pointer;"><input type="checkbox" id="px2"/> allorigins</label>
-        </div>
-      </div>
-      <button class="btn-big" id="scanBtn" onclick="runApiScan()"><i class="fa-solid fa-radar" style="margin-right:6px;"></i>Scan All Endpoints</button>
-      <div class="pbar" id="scanBar" style="display:none;"><div class="pfill" id="scanFill" style="width:0%;"></div></div>
+  <div class="g p-5">
+    <div style="font-weight:700;font-size:13px;margin-bottom:8px;"><i class="fa-solid fa-key" style="color:var(--warning);margin-right:5px;"></i>Manual Proof Claim</div>
+    <div style="font-size:10px;color:var(--muted);margin-bottom:6px;">Kung may proof ka na (galing sa Network tab o ibang source), i-paste dito:</div>
+    <textarea class="inp" id="mProof" placeholder="0x... ECDSA proof" style="margin-bottom:6px;min-height:44px;"></textarea>
+    <div class="grid2" style="margin-bottom:6px;">
+      <input class="inp" id="mAmt" placeholder="Amount (ON)"/>
+      <input class="inp" id="mNonce" placeholder="Nonce (0)"/>
     </div>
-    <div id="scanRes" style="display:none;"></div>
-  </div>
-
-  <div id="sc-bsc" class="tp">
-    <div class="g p-5">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">BscScan Contract Finder</div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Creator Address</label><input class="inp" id="bscAddr" value="0x3cd986F0756cf2c1a401487222c177FF963f27a0"/></div>
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">BscScan API Key (free)</label><input class="inp" id="bscKey" placeholder="Your free key" type="password"/></div>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button class="btn-big" onclick="scanBsc()"><i class="fa-solid fa-magnifying-glass" style="margin-right:6px;"></i>Find Contracts</button>
-        <a href="https://bscscan.com/address/0x3cd986F0756cf2c1a401487222c177FF963f27a0" target="_blank" class="btn-s" style="text-decoration:none;">Open BscScan</a>
-      </div>
-    </div>
-    <div id="bscRes" style="display:none;"></div>
-  </div>
-
-  <div id="sc-verify" class="tp">
-    <div class="g p-5">
-      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Verify Airdrop Contract</div>
-      <div style="margin-bottom:10px;"><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Candidate Address</label><input class="inp" id="vAddr" placeholder="0x..."/></div>
-      <button class="btn-big" id="vBtn" onclick="verifyContract()" disabled><i class="fa-solid fa-check-double" style="margin-right:6px;"></i>Verify</button>
-    </div>
-    <div id="vRes" style="display:none;"></div>
+    <input class="inp" id="mTs" placeholder="Timestamp" style="margin-bottom:8px;"/>
+    <button class="btn-s" onclick="manualClaim()" style="font-size:12px;padding:8px 16px;"><i class="fa-solid fa-paper-plane" style="margin-right:4px;"></i>Submit Manual Claim</button>
   </div>
 </div>
 
-<!-- TOKEN TAB -->
-<div class="tp" id="p-token">
-  <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">Token Operations</h2>
-  <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Transfer and approve ON tokens.</p>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-    <div class="g p-5">
-      <div style="font-weight:700;margin-bottom:12px;">Transfer</div>
-      <div class="space-y-3">
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Recipient</label><input class="inp" id="xfTo" placeholder="0x..."/></div>
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Amount</label><input class="inp" id="xfAmt" placeholder="100"/></div>
-        <button class="btn-s" id="xfBtn" onclick="doTransfer()" disabled><i class="fa-solid fa-paper-plane" style="margin-right:4px;"></i>Send</button>
-      </div>
-    </div>
-    <div class="g p-5">
-      <div style="font-weight:700;margin-bottom:12px;">Approve</div>
-      <div class="space-y-3">
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Spender</label><input class="inp" id="apSp" placeholder="0x..."/></div>
-        <div><label style="font-size:10px;color:var(--muted);display:block;margin-bottom:3px;">Amount</label><input class="inp" id="apAmt" placeholder="1000"/></div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn-s" id="apBtn" onclick="doApprove()" disabled><i class="fa-solid fa-check" style="margin-right:4px;"></i>Approve</button>
-          <button class="btn-s" id="apMaxBtn" onclick="doApproveMax()" disabled>Max</button>
-        </div>
-      </div>
-    </div>
+<!-- ENDPOINT TESTER -->
+<div class="g p-5 mt-4">
+  <div style="font-weight:700;font-size:14px;margin-bottom:4px;"><i class="fa-solid fa-flask" style="color:var(--accent);margin-right:6px;"></i>Endpoint Discovery</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Hanapin ang POST endpoint na tumatanggap ng signed challenge. Auto-test ng 24+ candidates, o mag-custom test.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+    <button class="btn-s" onclick="optProbe()" style="font-size:12px;padding:8px 16px;"><i class="fa-solid fa-radar" style="margin-right:4px;"></i>OPTIONS Probe (find existing routes)</button>
+    <button class="btn-s" onclick="postProbe()" style="font-size:12px;padding:8px 16px;"><i class="fa-solid fa-bolt" style="margin-right:4px;"></i>POST Probe (with dummy sig)</button>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+    <div style="flex:1;min-width:180px;"><div style="font-size:10px;color:var(--muted);margin-bottom:2px;">Custom POST URL</div><input class="inp" id="cuUrl" placeholder="/api/v1/airdropClaim"/></div>
+    <div style="flex:2;min-width:220px;"><div style="font-size:10px;color:var(--muted);margin-bottom:2px;">JSON Body</div><input class="inp" id="cuBody" value='{"address":"","signature":""}'/></div>
+    <button class="btn-s" onclick="customPost()" style="font-size:12px;padding:10px 16px;">Send</button>
+  </div>
+  <div id="probeRes" style="display:none;margin-top:10px;"></div>
+</div>
+
+<!-- GUIDE -->
+<div class="g p-5 mt-4">
+  <div style="font-weight:700;font-size:14px;margin-bottom:8px;"><i class="fa-solid fa-magnifying-glass" style="color:var(--accent2);margin-right:6px;"></i>Definitive Method: Kung ano ang hindi natin alam</div>
+  <div style="font-size:12.5px;color:var(--fg);line-height:1.7;">
+    Ang GET endpoints ay gumagana sa browser mo (napakita mo ang JSON), kaya buhay ang API. Ang POST endpoint name lang ang hindi natin alam.
+    <ol style="margin:8px 0 8px 18px;">
+      <li>Bumukas ng <span class="alink">tge.orochi.network</span> sa browser mo (hindi ito block sa real browser)</li>
+      <li>F12 → <b>Network</b> tab → filter: "<b>api</b>"</li>
+      <li>Mag-connect at i-click ang Claim (kahit mag-fail ang server, makikita mo ang REQUEST)</li>
+      <li>I-click ang request → kopyahin ang <b>URL</b>, <b>Method</b>, at <b>Payload</b></li>
+      <li>Ilagay dito sa Endpoint Discovery para i-test, o i-update ang one-click flow</li>
+    </ol>
+    <div style="font-size:11px;color:var(--muted);">Backup: view-source (Ctrl+U) → hanapin ang .js files → search "api/v1" o "challenge" sa loob ng JS bundle.</div>
   </div>
 </div>
 
 </main>
-<footer style="border-top:1px solid var(--border);background:var(--bg2);"><div class="max-w-6xl mx-auto px-4 sm:px-6 py-4" style="font-size:11px;color:var(--muted);">Orochi Network All-in-One Dashboard</div></footer>
 </div>
 
 <script>
 /* ===== CONFIG ===== */
-const T_ADDR='0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d';
-const API_BASE='https://tge.orochi.network/api/v1';
-const PROOF_EXP=300;
-const T_ABI=["function name() view returns(string)","function symbol() view returns(string)","function decimals() view returns(uint8)","function totalSupply() view returns(uint256)","function balanceOf(address) view returns(uint256)","function owner() view returns(address)"];
-const AD_ABI=["function claim(bytes calldata,tuple(uint256 amount,uint256 nonce,uint64 timestamp) calldata) external","function getAirdropDetail(address) view returns(tuple(uint256 nonce,uint256 redeemed,uint256 timestamp))","function isOperator(address) view returns(bool)","function getToken() view returns(address)","function onVestingMain() view returns(address)","function owner() view returns(address)"];
-const VM_ABI=["function isTGE() view returns(bool)","function getTimeTGE() view returns(uint256)","function getTokenAddress() view returns(address)","function getVestingContractTotal() view returns(uint256)","function getVestingContractAddress(uint256) view returns(address)","function getVestingDetailList(uint256,uint256) view returns(tuple(address contractAddress,address beneficiary,uint64 start,uint64 end,uint64 milestoneDuration,uint64 milestoneClaimed,uint256 milestoneReleaseAmount,uint256 unlockedAtTGE,uint256 totalClaimed,uint256 balanceClaimable,uint256 balanceRemain)[])","function owner() view returns(address)"];
-const VS_ABI=["function getBeneficiary() view returns(address)","function getClaimableBalance() view returns(uint256)","function getRemainingBalance() view returns(uint256)","function getVestingDetail() view returns(tuple(address contractAddress,address beneficiary,uint64 start,uint64 end,uint64 milestoneDuration,uint64 milestoneClaimed,uint256 milestoneReleaseAmount,uint256 unlockedAtTGE,uint256 totalClaimed,uint256 balanceClaimable,uint256 balanceRemain))","function claim() external"];
+const API='https://tge.orochi.network/api/v1';
+const T_ABI=["function name() view returns(string)","function symbol() view returns(string)","function decimals() view returns(uint8)","function balanceOf(address) view returns(uint256)","function owner() view returns(address)"];
+const AD_ABI=["function claim(bytes calldata,tuple(uint256 amount,uint256 nonce,uint64 timestamp) calldata) external","function getAirdropDetail(address) view returns(tuple(uint256 nonce,uint256 redeemed,uint256 timestamp))","function getToken() view returns(address)","function onVestingMain() view returns(address)","function owner() view returns(address)"];
 
 /* ===== STATE ===== */
-let provider,signer,tC,account=null,dec=18,sym='ON';
-let ethL=false,ethR;const ethP=new Promise(r=>{ethR=r;});
-let pTmr=null;
-let disc={vmAddr:null,isTGE:false,subs:[],mySubs:[]};
-let curCh=null,curSig=null;
+let prov,sgn,tC,ac=null,dec=18,sym='ON',ethL=false,ethR;
+const ethP=new Promise(r=>{ethR=r;});
+let pTmr=null,avail=null,curCh=null,curSig=null;
 
 /* ===== UTILS ===== */
-function toast(m,t='inf'){const c=document.getElementById('toasts'),e=document.createElement('div');e.className=`toast ${t}`;e.textContent=m;c.appendChild(e);setTimeout(()=>e.remove(),5200);}
-function cp(t){navigator.clipboard.writeText(t).then(()=>toast('Copied!','ok'));}
-function s(a){return a?a.slice(0,6)+'...'+a.slice(-4):'—';}
-function fN(s){const n=parseFloat(s);if(isNaN(n))return s;if(n>=1e9)return(n/1e9).toFixed(2)+'B';if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(2)+'K';return n.toLocaleString(undefined,{maximumFractionDigits:4});}
-function nN(id){const m={1:'Ethereum',56:'BSC',137:'Polygon'};return m[id]||'Chain '+id;}
-function mc(type,icon,title,detail,extra){const c=type==='ok'?'dc-ok':type==='e'?'dc-e':type==='w'?'dc-w':'dc-i';const ic=type==='ok'?'var(--accent)':type==='e'?'var(--danger)':type==='w'?'var(--warning)':'var(--accent2)';return`<div class="dc ${c}"><div style="display:flex;gap:10px;align-items:flex-start;"><div class="di"><i class="fa-solid ${icon}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:14px;color:${ic};">${title}</div><div style="font-size:12px;color:var(--fg);margin-top:2px;word-break:break-all;">${detail}</div>${extra?`<div style="font-size:11px;color:var(--muted);margin-top:4px;">${extra}</div>`:''}</div></div></div>`;}
-
-/* ===== TABS ===== */
-function swTab(id){document.querySelectorAll('#mainTabs .tab-b').forEach(b=>b.classList.toggle('on',b.dataset.t===id));document.querySelectorAll('main>.tp').forEach(p=>p.classList.toggle('on',p.id===`p-${id}`));}
-function swSub(pre,id){document.querySelectorAll(`#${pre}Tabs .tab-b`).forEach(b=>b.classList.toggle('on',b.dataset.t===`${pre}-${id}`));document.querySelectorAll(`#p-${pre}>.tp`).forEach(p=>p.classList.toggle('on',p.id===`${pre}-${id}`));}
+function toast(m,t='inf'){const c=document.getElementById('toasts'),e=document.createElement('div');e.className=`toast ${t}`;e.textContent=m;c.appendChild(e);setTimeout(()=>e.remove(),5500);}
+function s(a){return a?a.slice(0,8)+'...'+a.slice(-6):'—';}
+function fN(x){const n=parseFloat(x);if(isNaN(n))return x;return n.toLocaleString(undefined,{maximumFractionDigits:4});}
+function esc(t){return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+async function apiGet(u,tries=3){for(let i=0;i<tries;i++){try{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();}catch(e){if(i===tries-1)throw e;await new Promise(r2=>setTimeout(r2,1200));}}}
+function card(t,i,ti,d,x){const c=t==='ok'?'dc-ok':t==='e'?'dc-e':t==='w'?'dc-w':'dc-i';return`<div class="dc ${c}"><div style="display:flex;gap:9px;align-items:flex-start;"><div style="width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;background:${t==='ok'?'rgba(0,232,157,.15)':t==='e'?'rgba(255,77,106,.15)':t==='w'?'rgba(255,184,77,.15)':'rgba(0,201,255,.15)'};color:${t==='ok'?'var(--accent)':t==='e'?'var(--danger)':t==='w'?'var(--warning)':'var(--accent2)'};"><i class="fa-solid ${i}"></i></div><div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:13px;">${ti}</div><div style="font-size:12px;margin-top:1px;word-break:break-all;">${d}</div>${x?`<div style="font-size:10px;color:var(--muted);margin-top:3px;">${x}</div>`:''}</div></div></div>`;}
+function setSt(c){for(let i=1;i<=4;i++){const b=document.getElementById(`st${i}`);b.className='step-b '+(i<c?'step-d':i===c?'step-a':'step-p');if(i<c)b.innerHTML='<i class="fa-solid fa-check" style="font-size:9px;"></i>';else b.textContent=i;}}
+function AD(){return new ethers.Contract(document.getElementById('adAddr').value.trim(),AD_ABI,sgn||prov);}
 
 /* ===== WALLET ===== */
 function gWP(){const w=[];if(window.okxwallet)w.push({id:'okx',n:'OKX',p:window.okxwallet});if(window.ethereum&&window.ethereum.isMetaMask)w.push({id:'mm',n:'MetaMask',p:window.ethereum});if(window.ethereum&&!window.ethereum.isMetaMask&&!window.okxwallet)w.push({id:'inj',n:'Browser',p:window.ethereum});if(window.ethereum&&w.length===0)w.push({id:'inj',n:'Browser',p:window.ethereum});return w;}
 function owm(){const ws=gWP(),m=document.getElementById('wm');const hm=ws.find(w=>w.id==='mm'),ho=ws.find(w=>w.id==='okx');let h='';
-h+=`<div class="wo ${ho?'':'disabled'}" onclick="${ho?"cw('okx')":'void(0)'}"><div class="wi" style="background:#000;border:1px solid #333;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#000" stroke="#fff" stroke-width="1.5"/><path d="M7 8h4v4H7V8zm6 0h4v4h-4V8zm-6 6h4v4H7v-4zm6 0h4v4h-4v-4z" fill="#fff"/></svg></div><div style="font-weight:700;">OKX ${ho?'<span style="color:var(--accent);font-size:11px;">DETECTED</span>':'<span style="color:var(--muted);font-size:11px;">NOT FOUND</span>'}</div></div>`;
-h+=`<div class="wo ${hm?'':'disabled'}" onclick="${hm?"cw('mm')":'void(0)'}"><div class="wi" style="background:#f6851b;"><i class="fa-solid fa-mask" style="color:#fff;"></i></div><div style="font-weight:700;">MetaMask ${hm?'<span style="color:var(--accent);font-size:11px;">DETECTED</span>':'<span style="color:var(--muted);font-size:11px;">NOT FOUND</span>'}</div></div>`;
-if(!ws.length)h='<div style="text-align:center;padding:20px;color:var(--muted);">No wallet detected. Install OKX or MetaMask.</div>';
-m.innerHTML=`<div class="mo" onclick="cwm(event)"><div class="mb" onclick="event.stopPropagation()"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;"><div style="font-size:18px;font-weight:700;">Connect Wallet</div><button onclick="cwm()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;"><i class="fa-solid fa-xmark"></i></button></div>${h}</div></div>`;m.style.display='block';}
-function cwm(e){if(e&&e.target!==e.currentTarget)return;document.getElementById('wm').style.display='none';}
+h+=`<div class="wo ${ho?'':'disabled'}" onclick="${ho?"cw('okx')":"void(0)"}"><div class="wi" style="background:#000;border:1px solid #333;"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#000" stroke="#fff" stroke-width="1.5"/><path d="M7 8h4v4H7V8zm6 0h4v4h-4V8zm-6 6h4v4H7v-4zm6 0h4v4h-4v-4z" fill="#fff"/></svg></div><div style="font-weight:700;font-size:14px;">OKX ${ho?'<span style="color:var(--accent);font-size:10px;margin-left:5px;">OK</span>':''}</div></div>`;
+h+=`<div class="wo ${hm?'':'disabled'}" onclick="${hm?"cw('mm')":"void(0)"}"><div class="wi" style="background:#f6851b;color:#fff;"><i class="fa-solid fa-mask"></i></div><div style="font-weight:700;font-size:14px;">MetaMask ${hm?'<span style="color:var(--accent);font-size:10px;margin-left:5px;">OK</span>':''}</div></div>`;
+if(!ws.length)h='<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px;">No wallet detected.</div>';
+m.innerHTML=`<div class="mo" onclick="if(event.target===this)this.style.display='none'"><div class="mb"><div style="display:flex;justify-content:space-between;margin-bottom:16px;"><b>Connect Wallet</b><button onclick="this.closest('.mo').style.display='none'" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;"><i class="fa-solid fa-xmark"></i></button></div>${h}</div></div>`;m.style.display='block';}
 
-async function cw(id){
-const ws=gWP(),w=ws.find(x=>x.id===id);if(!w){toast('Not found','err');return;}
+async function cw(id){const w=gWP().find(x=>x.id===id);if(!w)return;
 document.getElementById('wm').style.display='none';
 if(!ethL){toast('Loading ethers.js...','inf');await ethP;}
 const nb=document.getElementById('nc');nb.disabled=true;nb.innerHTML='<span class="spin"></span>';
 try{
-provider=new ethers.BrowserProvider(w.p,'any');
-const a=await provider.send('eth_requestAccounts',[]);signer=await provider.getSigner();account=a[0];
-tC=new ethers.Contract(T_ADDR,T_ABI,signer);
-const bg=document.getElementById('sB');bg.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(0,232,157,.1);color:var(--accent);border:1px solid rgba(0,232,157,.25);';bg.querySelector('span:first-child').style.background='var(--accent)';
-document.getElementById('sT').textContent=s(account);nb.innerHTML=`<i class="fa-solid fa-wallet" style="margin-right:4px;"></i>${s(account)}`;nb.disabled=false;
-['discBtn','claimBtn','xfBtn','apBtn','apMaxBtn','vBtn'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=false;});
-document.getElementById('scanAddr').value=account;
-toast(`Connected via ${w.n}`,'ok');loadClaimInfo();
-w.p.on('accountsChanged',async(a)=>{if(!a.length){account=null;return;}account=a[0];loadClaimInfo();});
+prov=new ethers.BrowserProvider(w.p,'any');
+const a=await prov.send('eth_requestAccounts',[]);sgn=await prov.getSigner();ac=a[0];
+tC=new ethers.Contract(document.getElementById('tkAddr').value.trim(),T_ABI,sgn);
+const net=await prov.getNetwork();
+const bg=document.getElementById('sB');bg.style.cssText='display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;background:rgba(0,232,157,.1);color:var(--accent);border:1px solid rgba(0,232,157,.25);';bg.querySelector('span').style.background='var(--accent)';
+document.getElementById('sT').textContent=s(ac);
+nb.innerHTML=`${s(ac)}`;nb.disabled=false;
+document.getElementById('claimBtn').disabled=false;
+toast(`Connected · Chain ${net.chainId}`,'ok');
+loadAvail();verifyAD();
+w.p.on('accountsChanged',async(a2)=>{if(!a2.length){ac=null;return;}ac=a2[0];loadAvail();});
 w.p.on('chainChanged',()=>location.reload());
-}catch(e){console.error(e);toast('Failed: '+(e.reason||e.message||e),'err');nb.innerHTML='Connect';nb.disabled=false;}
-}
+}catch(e){toast('Failed: '+(e.reason||e.message||e).slice(0,120),'err');nb.innerHTML='Connect';nb.disabled=false;}}
 
-async function loadClaimInfo(){
-if(!account)return;
+/* ===== ALLOCATION ===== */
+async function loadAvail(){
+if(!ac)return;
+const el=document.getElementById('avBody');
+el.innerHTML='<span class="spin"></span> <span style="font-size:12px;color:var(--muted);">Loading /checkAvailability...</span>';
 try{
-const[bal,det]=await Promise.all([tC.balanceOf(account),getAD().getAirdropDetail(account).catch(()=>null)]);
-const bl=ethers.formatUnits(bal,dec);
-let h=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">`;
-h+=`<div><div style="font-size:10px;color:var(--muted);">Balance</div><div class="mono" style="font-size:16px;font-weight:700;color:var(--accent);">${fN(bl)} ${sym}</div></div>`;
-if(det)h+=`<div><div style="font-size:10px;color:var(--muted);">Nonce</div><div class="mono" style="font-size:16px;font-weight:700;color:var(--accent2);">${det.nonce.toString()}</div></div><div><div style="font-size:10px;color:var(--muted);">Redeemed</div><div class="mono" style="font-size:14px;font-weight:600;color:var(--warning);">${fN(ethers.formatUnits(det.redeemed,dec))}</div></div>`;
-h+=`</div>`;document.getElementById('claimInfo').innerHTML=h;
-}catch(e){console.error(e);}
-}
-
-function getAD(){const a=document.getElementById('adAddr').value.trim();return new ethers.Contract(a,AD_ABI,signer||provider);}
-
-/* ===== CLAIM STEPS ===== */
-function setCS(c){for(let i=1;i<=4;i++){const b=document.getElementById(`c${i}`);b.className='step-b '+(i<c?'step-d':i===c?'step-a':'step-p');if(i<c)b.innerHTML='<i class="fa-solid fa-check" style="font-size:8px;"></i>';else b.textContent=i;}}
-function spTS(ts){const pts=Number(ts);if(pTmr)clearInterval(pTmr);const a=document.getElementById('claimTimer');a.style.display='block';a.innerHTML=`<div class="dc dc-w"><div style="display:flex;gap:10px;align-items:center;"><div class="di"><i class="fa-solid fa-hourglass-half"></i></div><div><div style="font-weight:700;font-size:12px;color:var(--warning);">Proof Expires In</div><div class="mono" style="font-size:14px;font-weight:700;" id="tD">--:--</div></div></div></div>`;
-function u(){const n=Math.floor(Date.now()/1000),r=pts+PROOF_EXP-n;if(r<=0){document.getElementById('tD').textContent='EXPIRED';document.getElementById('tD').style.color='var(--danger)';clearInterval(pTmr);return;}const m=Math.floor(r/60),s=r%60;const d=document.getElementById('tD');d.textContent=`${m}:${s.toString().padStart(2,'0')}`;d.style.color=r>60?'var(--accent)':r>30?'var(--warning)':'var(--danger)';}u();pTmr=setInterval(u,1000);}
-function spPT(){if(pTmr)clearInterval(pTmr);document.getElementById('claimTimer').style.display='none';}
-function lCl(t,d){const el=document.getElementById('claimLog');el.style.display='block';el.innerHTML+=`<div class="dc dc-i"><div style="font-weight:700;font-size:11px;color:var(--accent2);margin-bottom:3px;">${t}</div><div class="cb">${typeof d==='string'?d:JSON.stringify(d,null,2)}</div></div>`;}
-
-/* ===== ONE-CLICK CLAIM ===== */
-async function oneClickClaim(){
-if(!account||!signer){toast('Connect wallet','err');return;}
-const adA=document.getElementById('adAddr').value.trim();
-if(!adA||!ethers.isAddress(adA)){toast('Enter airdrop address','err');return;}
-const adC=new ethers.Contract(adA,AD_ABI,signer);
-const btn=document.getElementById('claimBtn');btn.disabled=true;
-const st=document.getElementById('claimSt');st.style.display='block';spPT();
-document.getElementById('claimLog').style.display='none';
-try{
-setCS(1);st.innerHTML=mc('i','fa-spinner fa-spin','Step 1: Fetching challenge...','');btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Fetching...';
-const chD=await fetch(`${API_BASE}/airdropChallenge?address=${account}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
-const ch=chD.challenge||chD.message||chD.data;if(!ch)throw new Error('No challenge: '+JSON.stringify(chD).slice(0,150));curCh=ch;
-lCl('Challenge',chD);
-
-setCS(2);st.innerHTML=mc('i','fa-spinner fa-spin','Step 2: Sign in wallet...','Check popup');btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Sign...';
-curSig=await signer.signMessage(ch);
-lCl('Signature',{sig:curSig.slice(0,20)+'...'});
-
-setCS(3);st.innerHTML=mc('i','fa-spinner fa-spin','Step 3: Getting proof...','Trying endpoints');btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Proof...';
-let pD=null;
-const eps=[
-{url:`${API_BASE}/airdropClaim`,b:{address:account,challenge:ch,signature:curSig}},
-{url:`${API_BASE}/airdropChallenge`,b:{address:account,challenge:ch,signature:curSig}},
-{url:`${API_BASE}/airdropProof`,b:{address:account,challenge:ch,signature:curSig}},
-{url:`${API_BASE}/airdropClaim`,b:{address:account,signature:curSig}},
-{url:`${API_BASE}/airdropChallenge`,b:{address:account,signature:curSig}},
-{url:`${API_BASE}/airdropClaim`,b:{address:account,message:ch,signature:curSig}},
-];
-const pxs=['','https://corsproxy.io/?'];
-for(const px of pxs){for(const ep of eps){try{const r=await fetch(px+ep.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(ep.b)});if(r.ok){pD=await r.json();break;}}catch(e){continue;}}if(pD)break;}
-if(!pD)throw new Error('All endpoints failed. CORS blocking? Try tge.orochi.network directly or use Scanner tab.');
-lCl('Proof',pD);
-
-const sr=pD.data||pD;let eP,am,no,ts;
-for(const[k,v]of Object.entries(sr)){const kl=k.toLowerCase();
-if((kl.includes('proof')||kl.includes('ecdsa'))&&typeof v==='string'&&v.startsWith('0x')&&v.length>=64&&!eP)eP=v;
-if(kl.includes('amount')&&v)am=v.toString();
-if(kl.includes('nonce')&&v)no=v.toString();
-if((kl.includes('timestamp')||kl.includes('time'))&&v)ts=v.toString();}
-if(typeof pD==='string'&&pD.startsWith('0x')&&pD.length>=64)eP=pD;
-if(!eP)throw new Error('No proof in response: '+JSON.stringify(pD).slice(0,200));
-if(ts)spTS(ts);
-
-setCS(4);st.innerHTML=mc('i','fa-spinner fa-spin','Step 4: Submitting on-chain...','Confirm in wallet');btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Confirm...';
-const tx=await adC.claim(eP,{amount:am,nonce:no,timestamp:ts});
-st.innerHTML=mc('i','fa-spinner fa-spin','Confirming...',`TX: ${s(tx.hash)}`);btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Wait...';
-await tx.wait();spPT();
-st.innerHTML=mc('ok','fa-check-circle','Claim Successful!',`${am?fN(ethers.formatUnits(am,dec))+' '+sym:'Tokens'} claimed. TX: <span class="alink" onclick="cp('${tx.hash}')">${s(tx.hash)}</span>`);
-toast('Claim successful!','ok');setCS(5);loadClaimInfo();
-}catch(e){console.error(e);spPT();let m=e.reason||e.message||String(e);if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();if(m.includes('user rejected'))m='You rejected the signature.';
-st.innerHTML=mc('e','fa-times-circle','Error',m);toast('Error: '+m,'err');
-}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-parachute-box" style="margin-right:6px;"></i>Claim Airdrop';}
-}
-
-/* ===== DISCOVERY ===== */
-async function runDiscovery(){
-if(!ethL||!account){toast('Connect wallet','err');return;}
-const btn=document.getElementById('discBtn');btn.disabled=true;btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Scanning...';
-const el=document.getElementById('discRes');el.style.display='block';let html='';
-
-try{
-const[nm,sb,dc,ts,bl,tO]=await Promise.all([tC.name(),tC.symbol(),tC.decimals(),tC.totalSupply(),tC.balanceOf(account),tC.owner()]);
-dec=Number(dc);sym=sb;
-html+=mc('ok','fa-coins',`Token: ${nm} (${sb})`,`Supply: ${fN(ethers.formatUnits(ts,dec))} · Balance: ${fN(ethers.formatUnits(bl,dec))}`,`Owner: ${s(tO)} (likely VestingMain)`);
-
-const vmA=tO;disc.vmAddr=vmA;
-html+=`<div class="dc dc-i"><div class="di"><i class="fa-solid fa-spinner fa-spin"></i></div> Reading VestingMain at ${s(vmA)}...</div>`;
-el.innerHTML=html;
-
-let vmC;try{vmC=new ethers.Contract(vmA,VM_ABI,provider);
-const[isTGE,tgeT,vmT,vmTot,vmO]=await Promise.all([vmC.isTGE().catch(()=>null),vmC.getTimeTGE().catch(()=>null),vmC.getTokenAddress().catch(()=>null),vmC.getVestingContractTotal().catch(()=>null),vmC.owner().catch(()=>null)]);
-disc.isTGE=isTGE===true;
-const tgeD=tgeT&&Number(tgeT)>0?new Date(Number(tgeT)*1000).toLocaleString():'—';
-html=html.replace(/<div class="dc dc-i">.*?Reading VestingMain.*?<\/div>/,'');
-html+=mc(isTGE?'ok':'e',isTGE?'fa-check-circle':'fa-clock',`VestingMain — TGE: ${isTGE?'STARTED':'NOT STARTED'}`,`isTGE: ${isTGE} · TGE Time: ${tgeD} · Owner: ${s(vmO||'?')} · Total Subs: ${vmTot?Number(vmTot):0}`,`Token: ${s(vmT||'?')}`);
-
-if(vmTot&&Number(vmTot)>0){
-const tot=Number(vmTot);
-html+=`<div class="dc dc-i"><div class="di"><i class="fa-solid fa-spinner fa-spin"></i></div> Scanning ${tot} sub-contracts...</div>`;
-el.innerHTML=html;
-
-const BATCH=30;let sA=[];
-for(let i=0;i<tot;i+=BATCH){const b=[];for(let j=i;j<Math.min(i+BATCH,tot);j++)b.push(vmC.getVestingContractAddress(j).catch(()=>null));
-sA.push(...(await Promise.all(b)).filter(a=>a&&ethers.isAddress(a)));}
-
-disc.mySubs=[];
-for(const a of sA){try{const c=new ethers.Contract(a,VS_ABI,provider);const ben=await c.getBeneficiary().catch(()=>null);
-if(ben&&ben.toLowerCase()===account.toLowerCase()){const d=await c.getVestingDetail().catch(()=>null);disc.mySubs.push({address:a,detail:d});}}catch(e){}}
-
-html=html.replace(/<div class="dc dc-i">.*?Scanning.*?<\/div>/,'');
-
-if(disc.mySubs.length>0){
-html+=mc('ok','fa-user-check',`Found ${disc.mySubs.length} Vesting Schedule(s) For You`,'See Vesting tab for details.','');
-let vh='';
-for(const vs of disc.mySubs){const d=vs.detail;if(!d)continue;
-const cl=d.balanceClaimable?ethers.formatUnits(d.balanceClaimable,dec):'0';
-const rm=d.balanceRemain?ethers.formatUnits(d.balanceRemain,dec):'0';
-const tc=d.totalClaimed?ethers.formatUnits(d.totalClaimed,dec):'0';
-const st2=d.start&&Number(d.start)>0?new Date(Number(d.start)*1000).toLocaleString():'—';
-const en=d.end&&Number(d.end)>0?new Date(Number(d.end)*1000).toLocaleString():'—';
-const ul=d.unlockedAtTGE?ethers.formatUnits(d.unlockedAtTGE,dec):'0';
-const ma=d.milestoneReleaseAmount?ethers.formatUnits(d.milestoneReleaseAmount,dec):'0';
-const md=d.milestoneDuration?Number(d.milestoneDuration)/86400:'?';
-const mcl=d.milestoneClaimed?d.milestoneClaimed.toString():'0';
-const canC=Number(cl)>0;
-vh+=`<div class="dc dc-ok">
-<div style="font-weight:700;font-size:14px;color:var(--accent);margin-bottom:8px;">Vesting: <span class="alink" onclick="cp('${vs.address}')">${s(vs.address)}</span></div>
-<table class="tbl"><tr><th>Field</th><th>Value</th></tr>
-<tr><td style="color:var(--muted);">Start</td><td>${st2}</td></tr>
-<tr><td style="color:var(--muted);">End</td><td>${en}</td></tr>
-<tr><td style="color:var(--muted);">Unlocked at TGE</td><td style="color:var(--accent);">${fN(ul)} ${sym}</td></tr>
-<tr><td style="color:var(--muted);">Milestone Duration</td><td>${md} days</td></tr>
-<tr><td style="color:var(--muted);">Per Milestone</td><td>${fN(ma)} ${sym}</td></tr>
-<tr><td style="color:var(--muted);">Milestones Claimed</td><td>${mcl}</td></tr>
-<tr><td style="color:var(--warning);font-weight:700;">Claimable Now</td><td style="color:var(--accent);font-weight:700;font-size:16px;">${fN(cl)} ${sym}</td></tr>
-<tr><td style="color:var(--muted);">Remaining</td><td>${fN(rm)} ${sym}</td></tr>
-<tr><td style="color:var(--muted);">Total Claimed</td><td>${fN(tc)} ${sym}</td></tr>
-</table>
- ${canC?`<button class="btn-big" onclick="claimVest('${vs.address}')" style="margin-top:10px;padding:10px 24px;font-size:13px;"><i class="fa-solid fa-unlock" style="margin-right:4px;"></i>Claim ${fN(cl)} ${sym}</button>`:'<div style="margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--bg2);font-size:12px;color:var(--muted);">No claimable amount yet.</div>'}
+const d=await apiGet(`${API}/checkAvailability?address=${ac}`);avail=d;
+const a=d.airdrop||{};
+const total=parseFloat(a.total||'0'),claimed=parseFloat(a.claimed||'0'),remain=parseFloat(a.remain||'0'),claimable=parseFloat(a.claimableAmount||'0');
+const msAmt=parseFloat(a.milestoneAmount||'0'),msDur=parseInt(a.milestoneDuration||'0'),msCl=parseInt(a.milestoneClaimed||'0');
+const tge=parseInt(a.timeAirdropStart||'0');
+const nextMs=tge+(msCl+1)*msDur;
+const now=Math.floor(Date.now()/1000);
+const nextIn=nextMs>0?(nextMs-now):0;
+el.innerHTML=`
+<div class="grid2" style="margin-bottom:10px;">
+<div><div style="font-size:10px;color:var(--muted);">TOTAL ALLOCATION</div><div class="mono" style="font-size:20px;font-weight:700;color:var(--fg);">${fN(a.total)} <span style="font-size:12px;">${sym}</span></div></div>
+<div><div style="font-size:10px;color:var(--muted);">CLAIMED</div><div class="mono" style="font-size:20px;font-weight:700;color:var(--muted);">${fN(a.claimed)} <span style="font-size:12px;">${sym}</span></div></div>
+<div><div style="font-size:10px;color:var(--muted);">REMAINING</div><div class="mono" style="font-size:20px;font-weight:700;color:var(--accent2);">${fN(a.remain)} <span style="font-size:12px;">${sym}</span></div></div>
+<div><div style="font-size:10px;color:var(--accent);font-weight:700;">CLAIMABLE NOW</div><div class="mono" style="font-size:20px;font-weight:800;color:var(--accent);">${fN(a.claimableAmount)} <span style="font-size:12px;">${sym}</span></div></div>
+</div>
+<div style="font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;">
+Milestone: ${fN(a.milestoneAmount)} ${sym} / ${msDur/86400} days · Claimed milestones: ${msCl}
+ ${nextIn>0?` · Next unlock in <b style="color:var(--warning);">${Math.floor(nextIn/86400)}d ${Math.floor(nextIn%86400/3600)}h</b>`:' · Next milestone available!'}
+ ${d.vesting&&d.vesting.length?`<br>Vesting entries: ${d.vesting.length}`:''}
 </div>`;
-}
-document.getElementById('vestList').innerHTML=vh;
-}else{html+=mc('w','fa-user-xmark','No Vesting Schedules Found',`Address ${s(account)} not found in ${sA.length} sub-contracts.`,'');}
-}else{html+=mc('w','fa-info-circle','No sub-contracts found','Total is 0 or unreadable.','');}
-}catch(e){html+=mc('e','fa-times-circle','VestingMain Failed',`Address ${s(vmA)} not readable as VestingMain.`,(e.reason||e.message||'').slice(0,150));}
-
-const net=await provider.getNetwork();const bn=await provider.getBlockNumber();
-html+=mc('i','fa-network-wired','Network',`${nN(Number(net.chainId))} · Block #${bn}`,`Address: ${s(account)}`);
-el.innerHTML=html;
-}catch(e){console.error(e);el.innerHTML+=mc('e','fa-times-circle','Error',(e.reason||e.message||'').slice(0,300),'');
-}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-satellite-dish" style="margin-right:6px;"></i>Discover All';}
-}
-
-/* ===== VESTING CLAIM ===== */
-async function claimVest(addr){
-if(!signer){toast('Connect wallet','err');return;}
-try{const c=new ethers.Contract(addr,VS_ABI,signer);toast('Confirm in wallet...','inf');const tx=await c.claim();toast(`TX: ${s(tx.hash)}`,'inf');await tx.wait();toast('Claimed!','ok');runDiscovery();
-}catch(e){let m=e.reason||e.message||String(e);if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();toast('Failed: '+m,'err');}
-}
-
-/* ===== TOKEN OPS ===== */
-async function doTransfer(){
-if(!account){toast('Connect wallet','err');return;}
-const to=document.getElementById('xfTo').value.trim(),am=document.getElementById('xfAmt').value.trim();
-if(!ethers.isAddress(to)){toast('Invalid address','err');return;}if(!am||Number(am)<=0){toast('Invalid amount','err');return;}
-const btn=document.getElementById('xfBtn');btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
-try{const v=ethers.parseUnits(am,dec);const tx=await tC.transfer(to,v);toast(`TX: ${s(tx.hash)}`,'inf');await tx.wait();toast('Sent!','ok');loadClaimInfo();
-}catch(e){let m=e.reason||e.message||'';if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();toast('Failed: '+m,'err');
-}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-paper-plane" style="margin-right:4px;"></i>Send';}
-}
-async function doApprove(){
-if(!account){toast('Connect wallet','err');return;}
-const sp=document.getElementById('apSp').value.trim(),am=document.getElementById('apAmt').value.trim();
-if(!ethers.isAddress(sp)){toast('Invalid address','err');return;}if(!am||Number(am)<=0){toast('Invalid amount','err');return;}
-const btn=document.getElementById('apBtn');btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
-try{const v=ethers.parseUnits(am,dec);const tx=await tC.approve(sp,v);toast(`TX: ${s(tx.hash)}`,'inf');await tx.wait();toast('Approved!','ok');
-}catch(e){let m=e.reason||e.message||'';if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();toast('Failed: '+m,'err');
-}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-check" style="margin-right:4px;"></i>Approve';}
-}
-async function doApproveMax(){
-if(!account){toast('Connect wallet','err');return;}
-const sp=document.getElementById('apSp').value.trim();if(!ethers.isAddress(sp)){toast('Invalid address','err');return;}
-const btn=document.getElementById('apMaxBtn');btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
-try{const tx=await tC.approve(sp,ethers.MaxUint256);toast(`TX: ${s(tx.hash)}`,'inf');await tx.wait();toast('Max approved!','ok');
-}catch(e){let m=e.reason||e.message||'';if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();toast('Failed: '+m,'err');
-}finally{btn.disabled=false;btn.innerHTML='Max';}
-}
-
-/* ===== API SCANNER ===== */
-async function runApiScan(){
-const base=document.getElementById('apiBase').value.trim().replace(/\/$/,'');
-const addr=document.getElementById('scanAddr').value.trim();if(!addr){toast('Enter address','err');return;}
-const btn=document.getElementById('scanBtn');btn.disabled=true;
-const bar=document.getElementById('scanBar');bar.style.display='block';
-const fill=document.getElementById('scanFill');fill.style.width='0%';
-
-const paths=[`/airdropChallenge?address=${addr}`,`/airdropClaim?address=${addr}`,`/airdropDetail?address=${addr}`,`/airdropProof?address=${addr}`,`/airdropVerify?address=${addr}`,`/claim?address=${addr}`,`/challenge?address=${addr}`,`/proof?address=${addr}`,`/verify?address=${addr}`,`/allocation?address=${addr}`,`/balance?address=${addr}`,`/eligibility?address=${addr}`,`/reward?address=${addr}`,`/vesting?address=${addr}`,`/signature?address=${addr}`,`/info?address=${addr}`,`/user?address=${addr}`,`/status?address=${addr}`,`/status`,`/health`,`/ping`,`/version`,`/`,`/docs`,`/swagger.json`,`/openapi.json`,];
-const bases=[base,base.replace(/\/v\d+\/?$/,'')];
-if(base.replace(/\/v1\/?$/,'/v2')!==base)bases.push(base.replace(/\/v1\/?$/,'/v2'));
-
-const pxs=[{n:'direct',f:u=>u}];
-if(document.getElementById('px1').checked)pxs.push({n:'corsproxy',f:u=>'https://corsproxy.io/?'+encodeURIComponent(u)});
-if(document.getElementById('px2').checked)pxs.push({n:'allorigins',f:u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u)});
-
-const eps=[];
-for(const b of bases)for(const p of paths)eps.push({m:'GET',url:`${b}${p}`});
-const postPaths=['/airdropClaim','/airdropChallenge','/airdropProof'];
-for(const b of bases)for(const p of postPaths)eps.push({m:'OPTIONS',url:`${b}${p}`});
-
-const total=eps.length*pxs.length;let done=0;let results=[];
-for(const px of pxs){for(const ep of eps){
-try{const fu=px.f(ep.url);const ct2=new AbortController();const t=setTimeout(()=>ct2.abort(),6000);
-let r;if(ep.m==='OPTIONS')r=await fetch(fu,{method:'OPTIONS',signal:ct2.signal});else r=await fetch(fu,{signal:ct2.signal});
-clearTimeout(t);const ct=r.headers.get('content-type')||'';let bd='';try{bd=ct.includes('json')?JSON.stringify(await r.json(),null,2):(await r.text()).slice(0,400);}catch(e){bd='(unreadable)';}
-const co=r.headers.get('access-control-allow-origin')||'none';
-results.push({px:px.n,m:ep.m,url:ep.url,st:r.status,ok:r.ok,cors:co,bd:bd.slice(0,400),ct});
-}catch(e){results.push({px:px.n,m:ep.m,url:ep.url,st:'ERR',ok:false,cors:'—',bd:e.message.slice(0,80),ct:''});}
-done++;fill.style.width=Math.round(done/total*100)+'%';
-}}
-
-const working=results.filter(r=>r.ok);const corsE=results.filter(r=>r.cors!=='none');
-let h=mc('i','fa-chart-bar','Scan Summary',`Total: ${results.length} · Working: <strong style="color:var(--accent);">${working.length}</strong> · CORS-enabled: <strong style="color:${corsE.length>0?'var(--accent)':'var(--danger)'};">${corsE.length}</strong>`,'');
-
-if(corsE.length>0){
-h+=`<div style="font-weight:700;font-size:14px;margin:8px 0;color:var(--accent);">CORS-Enabled Endpoints (use these!)</div>`;
-for(const r of corsE)h+=`<div class="dc dc-ok"><span style="font-weight:600;font-size:12px;color:var(--accent2);">${r.m}</span> <span class="alink" onclick="cp('${r.url}')">${r.url.replace(base,'')}</span> <span style="font-size:10px;color:var(--muted);">via ${r.px}</span></div>`;
-}
-
-if(working.length>0){
-h+=`<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);">Working Endpoints (${working.length})</summary>`;
-for(const r of working)h+=`<div class="dc dc-ok" style="margin-top:6px;"><div style="font-size:11px;font-weight:600;color:var(--accent2);">${r.px} · ${r.m} · ${r.st}</div><div class="alink" style="font-size:10px;" onclick="cp('${r.url}')">${r.url}</div><div class="cb" style="margin-top:4px;">${r.bd.slice(0,300)}</div></div>`;
-h+=`</details>`;
-}
-
-h+=`<details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--muted);">All ${results.length} Results</summary><div style="overflow-x:auto;margin-top:6px;"><table class="tbl"><tr><th>Proxy</th><th>M</th><th>Endpoint</th><th>Status</th><th>CORS</th></tr>`;
-for(const r of results){h+=`<tr><td style="font-size:10px;color:var(--muted);">${r.px}</td><td style="font-size:10px;color:var(--accent2);">${r.m}</td><td style="font-size:9px;max-width:180px;" class="alink" onclick="cp('${r.url}')">${r.url.replace(base,'')}</td><td style="color:${r.ok?'var(--accent)':r.st==='ERR'?'var(--danger)':'var(--warning)'};">${r.st}</td><td style="font-size:10px;color:${r.cors!=='none'?'var(--accent)':'var(--danger)'};">${r.cors!=='none'?'YES':'NO'}</td></tr>`;}
-h+=`</table></div></details>`;
-
-document.getElementById('scanRes').style.display='block';
-document.getElementById('scanRes').innerHTML=h;
-btn.disabled=false;bar.style.display='none';fill.style.width='0%';
-toast(`Done: ${working.length} working, ${corsE.length} CORS-enabled`,'ok');
-}
-
-/* ===== BSCSCAN ===== */
-async function scanBsc(){
-const addr=document.getElementById('bscAddr').value.trim();const key=document.getElementById('bscKey').value.trim();
-if(!ethers.isAddress(addr)){toast('Invalid address','err');return;}
-const el=document.getElementById('bscRes');el.style.display='block';
-el.innerHTML='<div class="dc dc-i"><i class="fa-solid fa-spinner fa-spin" style="margin-right:6px;"></i> Querying BscScan...</div>';
-
-if(key){
-try{
-const r=await fetch(`https://api.bscscan.com/api?module=account&action=txlist&address=${addr}&startblock=0&endblock=99999999&sort=asc&apikey=${key}`);
-const d=await r.json();
-if(d.status==='1'&&d.result&&Array.isArray(d.result)){
-const cr=d.result.filter(tx=>tx.contractAddress&&tx.contractAddress!=='');
-let h=mc('ok','fa-check-circle','BscScan Results',`Total txs: ${d.result.length} · Contract creations: <strong style="color:var(--accent);">${cr.length}</strong>`,'');
-if(cr.length){
-h+=`<div style="overflow-x:auto;"><table class="tbl"><tr><th>Contract</th><th>Block</th><th>Action</th></tr>`;
-for(const c of cr)h+=`<tr><td class="alink" onclick="cp('${c.contractAddress}')">${c.contractAddress}</td><td style="font-size:11px;">${c.blockNumber}</td><td><button class="btn-s" onclick="document.getElementById('vAddr').value='${c.contractAddress}';verifyContract();" style="padding:4px 10px;font-size:10px;">Verify</button></td></tr>`;
-h+=`</table></div>`;
-}
-el.innerHTML=h;toast(`Found ${cr.length} contracts`,'ok');return;
-}else{el.innerHTML=mc('w','fa-exclamation-triangle','BscScan: No results',d.message||'Try a different address','');return;}
-}catch(e){el.innerHTML=mc('e','fa-times-circle','API Error',e.message,'');return;}
-}
-el.innerHTML=mc('w','fa-info-circle','No API Key',
-`<a href="https://bscscan.com/address/${addr}" target="_blank" style="color:var(--accent);">Open BscScan manually</a> — look for "Contract Creation" in the Transactions tab.`,
-`Or get a free API key at <a href="https://bscscan.com/register" target="_blank" style="color:var(--accent);">bscscan.com/register</a>`);
+}catch(e){el.innerHTML=card('e','fa-times-circle','API Error',(e.message||'').slice(0,150),'Ang API ay minsan 502 — i-click ang Refresh ulit.');}
 }
 
 /* ===== VERIFY ===== */
-async function verifyContract(){
-if(!ethL||!account){toast('Connect wallet','err');return;}
-const addr=document.getElementById('vAddr').value.trim();if(!ethers.isAddress(addr)){toast('Enter address','err');return;}
-const btn=document.getElementById('vBtn');btn.disabled=true;btn.innerHTML='<span class="spin" style="margin-right:6px;"></span>Verifying...';
+async function verifyAD(){
+if(!ethL||!ac){return;}
 const el=document.getElementById('vRes');el.style.display='block';
-
+el.innerHTML='<span class="spin"></span>';
 try{
-const c=new ethers.Contract(addr,AD_ABI,provider);
-const tO=await (new ethers.Contract(T_ADDR,T_ABI,provider)).owner();
-const[adT,adV,adO,adD]=await Promise.all([c.getToken().catch(e=>({e:e.reason||e.message})),c.onVestingMain().catch(e=>({e:e.reason||e.message})),c.owner().catch(e=>({e:e.reason||e.message})),c.getAirdropDetail(account).catch(e=>({e:e.reason||e.message}))]);
-
-const ch=[];
-ch.push({ok:!adT.e,lb:'getToken()',v:adT.e?'Missing':'PASS — '+s(adT),n:adT.e?'Function not found':(adT.toLowerCase()===T_ADDR.toLowerCase()?'Matches ONToken!':'Wrong token')});
-ch.push({ok:!adV.e,lb:'onVestingMain()',v:adV.e?'Missing':'PASS — '+s(adV),n:adV.e?'Function not found':(adV.toLowerCase()===tO.toLowerCase()?'Matches!':'Mismatch')});
-ch.push({ok:!adO.e,lb:'owner()',v:adO.e?'Missing':adO,n:''});
-ch.push({ok:!adD.e,lb:'getAirdropDetail()',v:adD.e?'Missing':`Nonce: ${adD.nonce}, Redeemed: ${fN(ethers.formatUnits(adD.redeemed,dec))}`,n:adD.e?'May not be ONAirdrop':'Function works!'});
-
-const pass=ch.filter(c2=>c2.ok).length;
-const verdict=pass>=3&&ch[0].ok&&ch[3].ok;
-
-let h='';
-if(verdict){h+=mc('ok','fa-check-double','This IS the ONAirdrop Contract!',`Address: <span class="alink" onclick="cp('${addr}')">${addr}</span>`,`${pass}/4 checks passed. Use this for claiming.`);}
-else if(pass>=2){h+=mc('w','fa-exclamation-triangle','Possibly ONAirdrop',`${pass}/4 passed. Some functions matched.`,'Verify on BscScan Read Contract.');}
-else{h+=mc('e','fa-times-circle','Probably NOT ONAirdrop',`${pass}/4 passed.`,'');}
-
-for(const c2 of ch){const t=c2.ok?'dc-ok':'dc-e';const ic=c2.ok?'var(--accent)':'var(--danger)';
-h+=`<div class="dc ${t}"><div style="font-weight:700;font-size:13px;color:${ic};">${c2.lb}</div><div style="font-size:12px;">${c2.v}</div>${c2.n?`<div style="font-size:11px;color:var(--muted);margin-top:2px;">${c2.n}</div>`:''}</div>`;}
-
-el.innerHTML=h;
-}catch(e){el.innerHTML=mc('e','fa-times-circle','Error',(e.reason||e.message||'').slice(0,300),'');
-}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-check-double" style="margin-right:6px;"></i>Verify';}
+const c=AD();
+const[tok,vm,det]=await Promise.all([c.getToken().catch(()=>null),c.onVestingMain().catch(()=>null),c.getAirdropDetail(ac).catch(()=>null)]);
+const tA=document.getElementById('tkAddr').value.trim().toLowerCase();
+const ok1=tok&&tok.toLowerCase()===tA;
+el.innerHTML=card(ok1?'ok':'e',ok1?'fa-check-circle':'fa-times-circle',ok1?'Airdrop contract VERIFIED':'Airdrop contract MISMATCH',
+`getToken(): ${tok||'unreadable'} · nonce: ${det?det.nonce.toString():'?'}`,
+ok1?'Ready to claim.':'Mali ang address o chain. Kunin ang totoong address sa claim tx (From field) sa block explorer.');
+}catch(e){el.innerHTML=card('e','fa-times-circle','Verify failed',(e.reason||e.message||'').slice(0,120),'Maling chain o address.');}
 }
 
-/* ===== ETHERS LOADER ===== */
-(function(){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js';
-s.onload=()=>{ethL=true;ethR();console.log('ethers loaded');
-const ws=gWP();(async()=>{for(const w of ws){try{const a=await w.p.request({method:'eth_accounts'});if(a&&a.length){await cw(w.id);return;}}catch(e){}}})();};
-s.onerror=()=>toast('ethers.js failed to load','err');
-document.head.appendChild(s);})();
+/* ===== TIMER ===== */
+function startTimer(ts){const pts=Number(ts);if(pTmr)clearInterval(pTmr);const a=document.getElementById('cTimer');a.style.display='block';
+a.innerHTML=`<div class="dc dc-w" style="margin:0;"><div style="display:flex;gap:8px;align-items:center;"><i class="fa-solid fa-hourglass-half" style="color:var(--warning);"></i><div><div style="font-size:11px;font-weight:700;color:var(--warning);">PROOF EXPIRES IN</div><div class="mono" style="font-size:15px;font-weight:700;" id="tD">--:--</div></div></div></div>`;
+function u(){const r=pts+300-Math.floor(Date.now()/1000);if(r<=0){document.getElementById('tD').textContent='EXPIRED';clearInterval(pTmr);return;}
+document.getElementById('tD').textContent=`${Math.floor(r/60)}:${(r%60).toString().padStart(2,'0')}`;
+document.getElementById('tD').style.color=r>60?'var(--accent)':r>30?'var(--warning)':'var(--danger)';}
+u();pTmr=setInterval(u,1000);}
+function stopTimer(){if(pTmr)clearInterval(pTmr);document.getElementById('cTimer').style.display='none';}
+
+/* ===== ONE-CLICK ===== */
+async function oneClick(){
+if(!ac||!sgn){toast('Connect wallet','err');return;}
+const btn=document.getElementById('claimBtn');btn.disabled=true;
+const st=document.getElementById('cStatus');st.style.display='block';stopTimer();
+document.getElementById('cLog').style.display='none';
+try{
+// 1. Challenge
+setSt(1);st.innerHTML=card('i','fa-spinner fa-spin','Step 1: Fetching challenge...',API+'/airdropChallenge');
+btn.innerHTML='<span class="spin" style="margin-right:5px;"></span>Fetching...';
+const chD=await apiGet(`${API}/airdropChallenge?address=${ac}`);
+const ch=chD.challenge||chD.message;if(!ch)throw new Error('Walang challenge sa response: '+JSON.stringify(chD).slice(0,120));curCh=ch;
+log('Challenge',chD);
+// 2. Sign
+setSt(2);st.innerHTML=card('i','fa-spinner fa-spin','Step 2: Sign the challenge in your wallet...','Check your wallet popup');
+btn.innerHTML='<span class="spin" style="margin-right:5px;"></span>Sign in wallet...';
+curSig=await sgn.signMessage(ch);
+log('Your signature',curSig);
+// 3. Proof — try all candidates
+setSt(3);st.innerHTML=card('i','fa-spinner fa-spin','Step 3: Getting operator proof...','Testing '+EP.length+' endpoint candidates');
+btn.innerHTML='<span class="spin" style="margin-right:5px;"></span>Getting proof...';
+let pD=null,pUrl=null;
+const bodyVariants=[
+{address:ac,challenge:ch,signature:curSig},
+{address:ac,signature:curSig},
+{address:ac,message:ch,signature:curSig},
+{wallet:ac,challenge:ch,signature:curSig},
+];
+outer:for(const ep of EP){for(const b of bodyVariants){
+try{const r=await fetch(`${API}${ep}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+if(r.ok){pD=await r.json();pUrl=ep+' '+JSON.stringify(Object.keys(b));break outer;}}catch(e){}}}
+if(!pD)throw new Error('Lahat ng endpoint candidates ay bigo. Gamitin ang OPTIONS Probe sa baba o ang Network Tab guide.');
+log('Proof response ('+pUrl+')',pD);
+// 4. Parse proof
+const sr=pD.data||pD;let eP,am,no,ts;
+for(const[k,v]of Object.entries(sr)){const kl=k.toLowerCase();
+if((kl.includes('proof')||kl.includes('ecdsa')||kl==='signature')&&typeof v==='string'&&v.startsWith('0x')&&v.length>=130)eP=v;
+if(kl.includes('amount')&&v)am=v.toString();
+if(kl.includes('nonce')&&v)no=v.toString();
+if((kl.includes('timestamp')||kl==='time')&&v)ts=v.toString();}
+if(typeof pD==='string'&&pD.startsWith('0x')&&pD.length>=130)eP=pD;
+if(!eP)throw new Error('Proof hindi nahanap sa response. Suriin ang log.');
+if(ts)startTimer(ts);
+// 5. On-chain
+setSt(4);st.innerHTML=card('i','fa-spinner fa-spin','Step 4: Submitting claim on-chain...','Confirm in wallet');
+btn.innerHTML='<span class="spin" style="margin-right:5px;"></span>Confirm...';
+const adC=AD();
+const tx=await adC.claim(eP,{amount:am||ethers.parseUnits(avail.airdrop.claimableAmount,dec).toString(),nonce:no||'0',timestamp:ts});
+st.innerHTML=card('i','fa-spinner fa-spin','Waiting for confirmation...',s(tx.hash));
+btn.innerHTML='<span class="spin" style="margin-right:5px;"></span>Waiting...';
+await tx.wait();stopTimer();
+st.innerHTML=card('ok','fa-check-circle','CLAIM SUCCESSFUL!',`${fN(ethers.formatUnits(am||0,dec))} ${sym} claimed · TX: <span class="alink" onclick="navigator.clipboard.writeText('${tx.hash}')">${s(tx.hash)}</span>`);
+toast('Claimed successfully!','ok');setSt(5);loadAvail();
+}catch(e){console.error(e);stopTimer();
+let m=e.reason||e.message||String(e);if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();
+if(m.includes('user rejected'))m='You rejected the wallet signature.';
+if(m.includes('TGENotStarted'))m='TGE not started on this contract.';
+if(m.includes('InvalidProofSigner'))m='Invalid operator signer.';
+if(m.includes('InvalidTimestamp'))m='Proof expired — try again fast.';
+if(m.includes('InvalidNonce'))m='Nonce mismatch — refresh and retry.';
+st.innerHTML=card('e','fa-times-circle','Error',m);
+toast(m.slice(0,100),'err');
+}finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-parachute-box" style="margin-right:6px;"></i>Claim Now';}}
+
+function log(t,d){const el=document.getElementById('cLog');el.style.display='block';
+el.innerHTML+=`<div class="dc dc-i" style="margin:0 0 8px;"><div style="font-size:11px;font-weight:700;color:var(--accent2);margin-bottom:3px;">${t}</div><div class="cb">${esc(typeof d==='string'?d.slice(0,400):JSON.stringify(d,null,1).slice(0,500))}</div></div>`;}
+
+/* ===== ENDPOINT PROBES ===== */
+const EP=['/airdropClaim','/claim','/claimAirdrop','/airdropChallenge','/submitChallenge','/verifyChallenge','/airdropProof','/requestProof','/getProof','/airdropVerify','/verify','/challenge/verify','/airdrop/claim','/claim/token','/requestClaim','/airdropSign','/signClaim','/proof','/airdropSignature'];
+
+async function optProbe(){
+const el=document.getElementById('probeRes');el.style.display='block';
+el.innerHTML='<span class="spin"></span> <span style="font-size:12px;color:var(--muted);">Probing OPTIONS (existing routes return 200/204, missing return 404/405)...</span>';
+let rows=[];
+for(const p of EP){
+try{const r=await fetch(API+p,{method:'OPTIONS'});
+const am=r.headers.get('access-control-allow-methods')||'';
+rows.push({p,st:r.status,am,cors:r.headers.get('access-control-allow-origin')||'none'});
+}catch(e){rows.push({p,st:'ERR',am:'',cors:'—'});}}
+let h=`<div style="font-size:12px;font-weight:700;margin-bottom:6px;">OPTIONS Probe Results</div><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;">`;
+const exists=rows.filter(r=>r.st===200||r.st===204);
+for(const r of rows){const ex=r.st===200||r.st===204;
+h+=`<tr style="border-bottom:1px solid var(--border);"><td style="padding:4px 8px;color:${ex?'var(--accent)':'var(--muted)'};font-weight:${ex?'700':'400'};">${r.p}</td><td style="padding:4px 8px;color:${ex?'var(--accent)':'var(--danger)'};">${r.st}</td><td style="padding:4px 8px;font-size:10px;color:var(--muted);">${r.am||'—'}</td></tr>`;}
+h+=`</table></div>`;
+h+=`<div style="margin-top:8px;font-size:12px;">Routes na malamang EXIST: <b style="color:var(--accent);">${exists.length}</b>${exists.length?' → '+exists.map(r=>r.p).join(', '):' — walang route na sumagot. Ang API ay maaaring naka-Cloudflare na humaharang sa OPTIONS.'}</div>`;
+el.innerHTML=h;
+toast('OPTIONS probe done','ok');
+}
+
+async function postProbe(){
+if(!ac||!sgn){toast('Connect wallet at sign a challenge muna','err');return;}
+const el=document.getElementById('probeRes');el.style.display='block';
+el.innerHTML='<span class="spin"></span> <span style="font-size:12px;color:var(--muted);">Testing POST with real signed challenge...</span>';
+let ch,sig;
+try{const d=await apiGet(`${API}/airdropChallenge?address=${ac}`);ch=d.challenge;
+sig=await sgn.signMessage(ch);}catch(e){el.innerHTML=card('e','fa-times-circle','Setup failed',e.message.slice(0,100));return;}
+let rows=[];
+for(const p of EP){
+try{const r=await fetch(`${API}${p}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({address:ac,challenge:ch,signature:sig})});
+let bd='';try{bd=(await r.text()).slice(0,150);}catch(e){}
+rows.push({p,st:r.status,bd});
+}catch(e){rows.push({p,st:'ERR',bd:e.message.slice(0,60)});}}
+let h=`<div style="font-size:12px;font-weight:700;margin-bottom:6px;">POST Probe Results (real signature)</div>`;
+const ok=rows.filter(r=>r.st>=200&&r.st<300);
+for(const r of rows){const good=r.st>=200&&r.st<300;
+h+=`<div class="dc ${good?'dc-ok':r.st==='ERR'?'dc-e':'dc-w'}" style="margin:0 0 6px;padding:8px 10px;"><div style="font-size:11px;"><b>${r.p}</b> — <span style="color:${good?'var(--accent)':'var(--danger)'};font-weight:700;">${r.st}</span></div>${r.bd?`<div class="cb" style="margin-top:3px;max-height:60px;">${esc(r.bd)}</div>`:''}</div>`;}
+h+=`<div style="font-size:12px;margin-top:4px;">Working: <b style="color:var(--accent);">${ok.length}</b>${ok.length?' — gamitin ang: '+ok.map(r=>r.p).join(', '):''}</div>`;
+el.innerHTML=h;
+toast('POST probe done','ok');
+}
+
+async function customPost(){
+const u=document.getElementById('cuUrl').value.trim();
+let b=document.getElementById('cuBody').value.trim();
+try{b=JSON.parse(b);}catch(e){toast('Invalid JSON body','err');return;}
+if(b.address===''&&ac)b.address=ac;
+const el=document.getElementById('probeRes');el.style.display='block';
+el.innerHTML='<span class="spin"></span>';
+try{const r=await fetch(u.startsWith('http')?u:`${API}${u}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const t=await r.text();
+el.innerHTML=`<div class="dc ${r.ok?'dc-ok':'dc-e'}"><b style="font-size:12px;">${r.status} ${u}</b><div class="cb" style="margin-top:5px;">${esc(t.slice(0,600))}</div></div>`;
+}catch(e){el.innerHTML=card('e','fa-times-circle','Request failed',e.message.slice(0,150),'Kung CORS error ito, kailangan ng proxy o same-origin page.');}
+}
+
+/* ===== MANUAL CLAIM ===== */
+async function manualClaim(){
+if(!ac||!sgn){toast('Connect wallet','err');return;}
+const p=document.getElementById('mProof').value.trim();
+const a=document.getElementById('mAmt').value.trim();
+const n=document.getElementById('mNonce').value.trim()||'0';
+const t=document.getElementById('mTs').value.trim();
+if(!p.startsWith('0x')){toast('Invalid proof','err');return;}
+if(!a||!t){toast('Amount at timestamp required','err');return;}
+try{
+const amt=ethers.parseUnits(a,dec);
+toast('Confirm in wallet...','inf');
+const tx=await AD().claim(p,{amount:amt.toString(),nonce:n,timestamp:t});
+toast('TX: '+s(tx.hash),'inf');
+await tx.wait();
+toast('Claim successful!','ok');loadAvail();
+}catch(e){let m=e.reason||e.message||'';if(m.includes('execution reverted:'))m=m.split('execution reverted:').pop().trim();toast('Failed: '+m.slice(0,120),'err');}
+}
+
+/* ===== ETHERS ===== */
+(function(){const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js';
+sc.onload=()=>{ethL=true;ethR();const ws=gWP();(async()=>{for(const w of ws){try{const a=await w.p.request({method:'eth_accounts'});if(a&&a.length){await cw(w.id);return;}}catch(e){}}})();};
+sc.onerror=()=>toast('ethers.js failed','err');document.head.appendChild(sc);})();
 </script>
 </body>
 </html>
