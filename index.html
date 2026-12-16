@@ -111,15 +111,15 @@ footer{font-size:.8rem;color:var(--muted)}
 <section class="card hl">
   <h2>Ano ang totoong sitwasyon</h2>
   <p>Ang $ON airdrop ay nasa <b>Ethereum mainnet</b>, sa kontratang <code>ONAirdrop</code>. Walang listahan sa <code>claim()</code> nito kung sino ang may allocation: tinatanggap lang nito ang isang ECDSA pirma mula sa <b>operator key ng team</b> (<code>0xd856…a795</code>) para sa payload na {beneficiary, amount, nonce, contract, chainId, timestamp}. Ang pirma ng operator ang tanging pinto. Kapag walang pirma mula sa kanila, walang makakapag-claim — hindi ito pinapayagan ng kontrata, anuman ang kasangkapan.</p>
-  <p>Noong <b>Dis 10, 2026</b> (<span class="mono" id="outageWin">02:22–03:31 UTC</span>) ay <b>521 / 502</b> ang sagot ng server ng team sa <code>tge.orochi.network</code> — 521 sa unang mga subok, at sa loob ng 12 minuto (02:56–03:08 UTC) ay <b>14 sa 14</b> na kahaliling pagsubok ang sumagot ng 502. Ibig sabihin, down ang mismong aplikasyon sa likod ng Cloudflare. Ito ang dahilan ng “Failed to fetch” — hindi ito bug sa pahinang ito. Bago bumagsak, sumagot pa ang API at ipinakita nito ang allocation na nasa ibaba.</p>
+  <p>Noong <b>Dis 10, 2026</b> (<span class="mono" id="outageWin">02:22–03:31 UTC</span>) ay <b>521 / 502</b> ang sagot ng server ng team sa <code>tge.orochi.network</code> — 521 sa unang mga subok, at sa loob ng 12 minuto (02:56–03:08 UTC) ay <b>14 sa 14</b> na kahaliling pagsubok ang sumagot ng 502. Ibig sabihin, down ang mismong aplikasyon sa likod ng Cloudflare. Ito ang dahilan ng “Failed to fetch” noon — hindi ito bug sa pahinang ito. <b>Noong Dis 16, 2026 ay bumalik ang API nila:</b> 200 na ang sagot ng <code>GET checkAvailability</code> at <code>GET airdropChallenge</code>, at bukas ang CORS nito (<code>access-control-allow-origin: *</code>), kaya gumagana nang direkta ang mga hakbang 2–3 sa ibaba.</p>
   <p>Sa chain mismo: nagsimula na ang TGE noong Okt 24, 2025, at <b>16,871</b> claims ang nagtagumpay — pero ang <b>huli ay noong Okt 7, 2026 04:04 UTC</b>, 64 na araw bago basahin ito. Walang kahit isang claim noong Nobyembre at Disyembre 2026.</p>
-  <p class="muted small">Ang tatlong magagawa ng pahinang ito: (1) binabasa nito ang totoong status mo direkta sa blockchain; (2) kapag sumagot ulit ang API nila, ginagawa nito ang opisyal na daloy na challenge → pirma → proof → claim; (3) kung makakuha ka ng proof mula mismo sa team, sinusuri at isinusumite nito ito nang may simulation muna bago gumastos ng gas.</p>
+  <p class="muted small">Ang tatlong magagawa ng pahinang ito: (1) binabasa nito ang totoong status mo direkta sa blockchain; (2) ginagawa nito ang totoong daloy ng API ng team — challenge → personal_sign → POST (beripikado sa live na server noong Dis 16, 2026); (3) kung may proof na (mula sa server o sa team), sinusuri at isinusumite nito ito nang may simulation muna bago gumastos ng gas.</p>
   <h3>Ano ang gagawin mo ngayon</h3>
   <ol>
     <li>Buksan ang pahinang ito sa browser na may wallet extension (OKX o MetaMask) at ikonekta ang wallet na may allocation. Basahin ng hakbang 1 ang status mo nang hindi umaasa sa server nila.</li>
-    <li>Kapag sumagot ulit ang <code>tge.orochi.network</code>: gamitin ang opisyal na site nila, o ang hakbang 3 dito, habang live ang proof (bisa: 5 minuto).</li>
-    <li>Kung patay pa rin ang site: ang hakbang 5 ang tanging daan — hilinging pumirma ang team ng operator key para sa allocation mo, at isumite ang ibabalik na proof sa hakbang 4. Walang iba pang paraang tatanggapin ng kontrata.</li>
-    <li>Bago magpadala ng claim, maglagay ng humigit-kumulang 0.0002 ETH (Ethereum mainnet) sa wallet para sa gas; nakasulat sa hakbang 1 kung sapat na ang laman.</li>
+    <li>Hakbang 2: kunin at <b>pirmahan ang availability challenge</b> — walang CAPTCHA sa route na ito, kaya buo itong nagagawa ng pahinang ito; ang sagot pagkatapos ng pirma ang buong detalye ng allocation mo.</li>
+    <li>Hakbang 3 (ang totoong claim request): kunin ang claim-authorization challenge, pirmahan, at maglagay ng <b>recaptchaToken</b> — ito lang ang kulang na piraso. Kunin ito sa opisyal na site (F12 → Network → “airdropChallenge” → Payload → recaptchaToken) habang sariwa pa (humigit-kumulang 2 minuto, isang gamit), o gawin ang buong claim sa mismong <code>tge.orochi.network</code>.</li>
+    <li>Kung may proof na (mula sa hakbang 3 o mismo sa team): ilagay sa hakbang 4, simulate muna, saka ipadala. Maglagay ng humigit-kumulang 0.0002 ETH (Ethereum mainnet) sa wallet para sa gas; nakasulat sa hakbang 1 kung sapat na ang laman.</li>
   </ol>
 </section>
 
@@ -141,7 +141,7 @@ footer{font-size:.8rem;color:var(--muted)}
 
 <section class="card">
   <h2>2. Allocation mo (API ng team)</h2>
-  <p class="muted small">Ito ay nagmumula sa <code>/api/v1/checkAvailability</code> sa <code>tge.orochi.network</code>. Kung down ang server nila, ipinapakita ang huling nabasang halaga.</p>
+  <p class="muted small">Nagmumula sa <code>/api/v1/checkAvailability</code> sa <code>tge.orochi.network</code> (buhay na mula Dis 16, 2026). Ang sagot ngayon ay {eligible, challenge, timeAirdropStart}: kinikilaya ng server ang allocation. Pirmahan ang challenge para patunayang ikaw ang may-ari — ang POST na ito ay walang CAPTCHA, kaya buo itong nagagawa dito.</p>
   <div class="row" style="margin-bottom:10px"><button id="btnAvail">Kunin ang allocation</button><span id="availStamp" class="muted small"></span></div>
   <div id="availOut" class="stack"></div>
 </section>
@@ -154,32 +154,19 @@ footer{font-size:.8rem;color:var(--muted)}
     <li data-step="3"><i>3</i>Proof mula sa server</li>
     <li data-step="4"><i>4</i>Claim sa chain</li>
   </ol>
-  <div id="claimStatus" class="stack" style="margin-bottom:10px"><div class="note info" id="claimMsg">Kailangang buhay ang server ng team para sa mga hakbang 1 at 3. Kung down ito, hintaying bumalik ito, o gamitin ang hakbang 4 at 5 sa ibaba.</div></div>
+  <div id="claimStatus" class="stack" style="margin-bottom:10px"><div class="note info" id="claimMsg">Gumagana na ang API ng team (beripikado noong Dis 16, 2026). Hakbang 1–2: challenge + pirma ng wallet. Hakbang 3: kailangan ng recaptchaToken mula sa opisyal na site. Kung may proof ka na, diretso sa hakbang 4.</div></div>
   <div class="row" style="margin-bottom:12px">
     <button id="btnChallenge">1 · Kunin ang challenge</button>
     <button id="btnSign" disabled>2 · Pirmahan ang challenge</button>
   </div>
-  <div class="grid" style="margin-bottom:10px">
+  <pre id="challengeText" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px"></pre>
+  <div class="grid" style="margin-bottom:8px">
     <div class="stack" style="gap:4px">
-      <label for="epSel">3 · Proof endpoint (hindi pa natiyak — tingnan ang gabay sa ibaba)</label>
-      <select id="epSel">
-        <option value="">— pumili / mag-type ng isa —</option>
-      </select>
-    </div>
-    <div class="stack" style="gap:4px">
-      <label for="bodySel">Anyo ng request body</label>
-      <select id="bodySel">
-        <option value="full">{address, challenge, signature}</option>
-        <option value="sig">{address, signature}</option>
-        <option value="msg">{address, message, signature}</option>
-        <option value="wallet">{wallet, challenge, signature}</option>
-      </select>
-    </div>
-    <div class="stack" style="gap:4px">
-      <label for="epInput">Custom na endpoint</label>
-      <input type="text" id="epInput" placeholder="/api/v1/…" spellcheck="false">
+      <label for="rcInput">recaptchaToken (mula sa opisyal na site; 32–4096 na alphanumeric/-/_)</label>
+      <input type="text" id="rcInput" placeholder="03AGdBq2… kopyahin mula sa F12 ng tge.orochi.network" spellcheck="false" autocomplete="off">
     </div>
   </div>
+  <p class="muted small" style="margin:0 0 10px">Totoong schema ng POST (beripikado sa live na API): <code>{address, challenge, signature, recaptchaToken}</code> papunta sa <code>/api/v1/airdropChallenge</code>. Sinusuri muna ng server ang CAPTCHA bago ang pirma. Ang token ay galing sa reCAPTCHA ng mismong site — single-use at humigit-kumulang 2 minuto ang bisa: sa opisyal na site, F12 → Network → filter na “airdropChallenge” → i-click ang POST request → Payload → kopyahin ang recaptchaToken, i-paste dito, saka pindutin agad ang “3 · Humiling ng proof”. Kung walang makuha o palaging tumatanggi: doon na sa opisyal na site gawin ang buong claim — kung may error doon, i-screenshot ang Console/Network at i-upload dito.</p>
   <div class="row" style="margin-bottom:12px">
     <button id="btnProof" disabled>3 · Humiling ng proof (isang request)</button>
     <button id="btnSim" disabled>4 · Suriin ang proof (simulate)</button>
@@ -219,12 +206,14 @@ footer{font-size:.8rem;color:var(--muted)}
 
 <section class="card">
   <h2>Gabay at mga beripikadong katotohanan</h2>
-  <h3>Paano malalaman ang totoong proof endpoint</h3>
-  <p>Walang kopya ng frontend code ng team ang makukuha mula dito: nasa Cloudflare “Just a moment” challenge ang site, down ang origin, at hindi makaabot sa archive ang sandbox. Kaya <b>hindi tiyak</b> ang pangalan ng endpoint na tumatanggap ng signed challenge. Kapag nabuksan mo ang <code>tge.orochi.network</code> sa sarili mong browser: F12 → Network → filter na “api” → i-click ang Claim → i-click ang request na lumabas. Ang <b>Request URL</b>, <b>method</b> at <b>Payload</b> doon ang ilagay sa hakbang 3. Kung may screenshot ka nito, i-upload ito at buuin natin.</p>
-  <p>Ang bawat click sa “Humiling ng proof” ay nagpapadala ng <b>isang</b> request na may sarili mong pirma — para lamang malaman kung iyon ang tamang endpoint, hindi ito pagsira ng serbisyo.</p>
+  <h3>Ang totoong daloy ng API nila (natuklasan sa live na server, Dis 16, 2026)</h3>
+  <p>Bukas ang CORS ng API (<code>access-control-allow-origin: *</code>), kaya gumagana ang mga hakbang ng pahinang ito nang direkta mula sa file. Dalawang route lang ang may kinalaman, parehong beripikado: <code>GET/POST /api/v1/checkAvailability</code> at <code>GET/POST /api/v1/airdropChallenge</code>. Ang GET ay nagbibigay ng challenge text na may Nonce at bisa hanggang “Expires At” (600 segundo); ang POST ay tumatanggap ng <code>{address, challenge, signature}</code> — at sa airdropChallenge, dagdagan ng <code>recaptchaToken</code> (32–4096 na alphanumeric, underscore o hyphen).</p>
+  <p>Orden ng pagsusuri sa server (beripikado mula sa mga sagot nito): Joi validation muna (400 na <code>"body.X" is required</code> kapag may kulang), saka <b>CAPTCHA</b> (409 “CAPTCHA validation failed”), saka pirma (409 “Signature verification failed”). Para sa address na walang allocation: 404 “Address has no airdrop allocation” at <code>eligible:false</code> — pero para sa wallet mo, <code>eligible:true</code> ang sagot. Ang reCAPTCHA token ay hindi kayang gawan ng pahinang ito (naka-bind sa domain nila at single-use), kaya mula ito sa opisyal na site o sa F12 nito. Ang bawat click sa “Humiling ng proof” ay nagpapadala ng <b>isang</b> request na may sarili mong pirma, para sa sarili mong allocation — hindi ito pagsira ng serbisyo.</p>
+  <p>Kung ano mang error ang lumabas sa opisyal na site mismo (diyan ginagawa ng frontend ang buong daloy kasama ang recaptcha), i-screenshot ang F12 → Console at Network habang nag-click ka ng Claim at i-upload dito — doon makikita kung saang hakbang tumitigil.</p>
 
   <h3>Mga katotohanan (binasa sa Ethereum mainnet noong Dis 10, 2026)</h3>
   <ul>
+    <li><b>Server ng team (Dis 16, 2026):</b> buhay na muli — <code>GET checkAvailability</code> ay sumagot ng <code>eligible:true</code> + challenge para sa wallet mo, at <code>GET airdropChallenge</code> ay nagbigay ng challenge na may “Airdrop Contract: 0x0e4b…” na tugma sa ONAirdrop. Noong Dis 10, 2026 (02:22–03:31 UTC) ito ay 521/502.</li>
     <li><b>$ON token:</b> <span class="mono">0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d</span> — “Orochi Network Token”, 18 decimals, 600,000,000 ON ang total supply, naka-verify ang source. <a href="https://eth.blockscout.com/token/0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d" target="_blank" rel="noopener">Blockscout</a></li>
     <li><b>ONAirdrop (claim contract):</b> <span class="mono">0x0E4B875ec04A2DC34EC261d188310EB16f8b2767</span> — naka-verify ang source at ABI. <a href="https://eth.blockscout.com/address/0x0E4B875ec04A2DC34EC261d188310EB16f8b2767" target="_blank" rel="noopener">Blockscout</a></li>
     <li><b>ONVestingMain (source ng “TGE started?”):</b> <span class="mono">0x059aE3E163aBa361e6c4a0BEeC4891bD36eB19E3</span> — <code>isTGE()</code> ay <b>true</b>, <code>getTimeTGE()</code> = Okt 24, 2025 15:29 UTC.</li>
@@ -249,7 +238,7 @@ footer{font-size:.8rem;color:var(--muted)}
 <script>(function () {
   'use strict';
 
-  // ---- Verified facts (Ethereum mainnet, read on 2026-12-10) ----
+  // ---- Verified facts (Ethereum mainnet, read 2026-12-10; team API re-probed live 2026-12-16) ----
   const CHAIN_ID = 1;
   const TOKEN = '0x33f6BE84becfF45ea6aA2952d7eF890B44bFB59d';            // $ON (OrochiNetworkToken)
   const AIRDROP = '0x0E4B875ec04A2DC34EC261d188310EB16f8b2767';         // ONAirdrop
@@ -261,12 +250,13 @@ footer{font-size:.8rem;color:var(--muted)}
     'function getTokenAddress() view returns (address)'];
   const API = 'https://tge.orochi.network/api/v1';
   const ORIGIN = 'https://tge.orochi.network';
-  const BUILT_AT = '2026-12-10 03:31 UTC';
+  const BUILT_AT = '2026-12-16 03:36 UTC';
   const PUBLIC_RPC = ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org',
     'https://gateway.tenderly.co/public/mainnet'];
-  const ENDPOINT_CANDIDATES = ['/api/v1/airdropClaim', '/api/v1/claimAirdrop', '/api/v1/airdropProof',
-    '/api/v1/getAirdropProof', '/api/v1/claim', '/api/v1/airdrop/claim', '/api/v1/verifyChallenge',
-    '/api/v1/submitChallenge'];
+  // Confirmed by probing the live API (2026-12-16): both routes answer GET (challenge text)
+  // and POST {address, challenge, signature[, recaptchaToken]}; CORS is open (allow-origin: *).
+  const EP_AVAIL = '/api/v1/checkAvailability';
+  const EP_CLAIM = '/api/v1/airdropChallenge';
   const MEDIAN_CLAIM_GAS = 121558n;                                      // median gas of real claims
   const ON_USD = 0.0771;                                                 // Blockscout exchange rate, 2026-12-10
   // Last reading of the allocation API, pasted by the wallet owner before the server went down
@@ -277,7 +267,7 @@ footer{font-size:.8rem;color:var(--muted)}
 
   const $ = (id) => document.getElementById(id);
   const S = { wallet: null, signer: null, walletAddress: '', provider: null, rpcUrl: '',
-    address: '', avail: null, challenge: null, challengeSig: null, proof: null, nonce: null, manual: null };
+    address: '', avail: null, availChallenge: null, challenge: null, challengeSig: null, proof: null, nonce: null, manual: null };
 
   // ---- small helpers ----
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -429,15 +419,13 @@ footer{font-size:.8rem;color:var(--muted)}
     const addr = currentAddress();
     if (!addr) { out($('availOut'), note('warn', 'Ilagay muna ang address sa itaas (hakbang 1).')); return; }
     const el = $('availOut');
-    out(el, note('info', 'Kumukuha ng ' + esc(API) + '/checkAvailability …'));
+    out(el, note('info', 'Kinukuha ang availability challenge mula sa ' + esc(API) + '/checkAvailability …'));
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         const r = await fetch(API + '/checkAvailability?address=' + addr, { cache: 'no-store' });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        const d = await r.json();
-        S.avail = normalizeAvail(d);
-        renderAvail(S.avail, new Date());
-        fillDefaults();
+        const text = await r.text();
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + text.slice(0, 160));
+        renderAvail(JSON.parse(text), addr, new Date());
         return;
       } catch (e) { if (attempt === 0) await new Promise((res) => setTimeout(res, 1500)); }
     }
@@ -455,20 +443,74 @@ footer{font-size:.8rem;color:var(--muted)}
     };
   }
   function usd(x) { return 'humigit-kumulang $' + fmt(Number(x) * ON_USD, 2); }
-  function renderAvail(a, when) {
+  function renderAvail(d, addr, when) {
     $('availStamp').textContent = 'Nabasa: ' + when.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
-    let h = statsCard(a);
-    if (a.vesting.length) h += '<p class="muted small" style="margin:8px 0 0">May ' + a.vesting.length + ' vesting entry ang account na ito (tingnan ang mismong site para sa detalye).</p>';
+    const eligible = d && typeof d.eligible === 'boolean' ? d.eligible : null;
+    const chal = d && typeof d.challenge === 'string' && d.challenge ? d.challenge : null;
+    S.availChallenge = chal;
+    let h = '<p>' + (eligible === true ? '<span class="pill ok">eligible</span>' : (eligible === false ? '<span class="pill bad">hindi eligible</span>' : '<span class="pill">hindi malaman</span>')) +
+      ' ayon sa server' + (d && d.timeAirdropStart ? ' · simula ng airdrop: ' + esc(utc(d.timeAirdropStart)) : '') + '</p>';
+    const a = normalizeAvail(d);
+    const hasAmounts = a.total !== '' && a.claimable !== '';
+    if (hasAmounts) { S.avail = a; h += statsCard(a); }
+    if (chal) {
+      h += '<p class="small" style="margin:10px 0 4px"><b>Availability challenge</b> (bisa: hanggang “Expires At” dito, 10 minuto). Pirmahan ito ng wallet para patunayang ikaw ang may-ari ng address, saka isumite sa server:</p>';
+      h += '<pre style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px">' + esc(chal) + '</pre>';
+      const canSign = !!S.signer && !walletMismatch() && S.address && S.address.toLowerCase() === String(addr).toLowerCase();
+      h += '<div class="row"><button id="btnAvailSign"' + (canSign ? '' : ' disabled') + '>Pirmahan at isumite ang availability</button>' +
+        '<span class="muted small">' + (!S.signer ? 'kailangang nakakonekta ang wallet (taas)' : 'isang personal_sign + isang POST') + '</span></div>';
+      h += '<div id="availSignOut" class="stack"></div>';
+    } else if (eligible === true) {
+      h += note('info', 'Nagsabi ang server na eligible ang address, pero walang challenge sa sagot ngayon — subukan ulit mamaya.');
+    }
+    if (!hasAmounts && eligible === false) h += note('warn', 'Ayon sa server, walang airdrop allocation para sa address na ito.');
     out($('availOut'), h);
+    const b = $('btnAvailSign');
+    if (b) b.addEventListener('click', submitAvailability);
+    if (hasAmounts) fillDefaults();
+  }
+  // POST /checkAvailability {address, challenge, signature} — walang CAPTCHA sa route na ito
+  // (beripikado noong Dis 16, 2026: tumutuloy ang request hanggang pirma, walang recaptcha).
+  async function submitAvailability() {
+    const el = $('availSignOut');
+    if (!S.availChallenge) { out(el, note('warn', 'Kunin muna ang challenge (“Kunin ang allocation”).')); return; }
+    if (!S.signer) { out(el, note('warn', 'Ikonekta muna ang wallet (taas ng pahina).')); return; }
+    if (walletMismatch()) { out(el, note('warn', 'Iba ang nakakonektang wallet sa address sa hakbang 1.')); return; }
+    out(el, note('info', 'Hinihintay ang personal_sign sa wallet mo …'));
+    try {
+      const sig = await S.signer.signMessage(S.availChallenge);
+      out(el, note('info', 'Ipinapadala ang POST /api/v1/checkAvailability {address, challenge, signature} …'));
+      const r = await fetch(API + '/checkAvailability', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address: S.address, challenge: S.availChallenge, signature: sig }) });
+      const text = await r.text();
+      let d = null; try { d = JSON.parse(text); } catch (e) { /* hindi JSON */ }
+      const a = normalizeAvail(d);
+      if (a.total !== '' && a.claimable !== '') {
+        S.avail = a; fillDefaults();
+        out(el, statsCard(a) + '<div class="note ok">Tinanggap ang pirma — ito ang buong detalye mula sa server.</div>');
+      } else {
+        out(el, '<div class="note ' + (r.ok ? 'info' : 'bad') + '">Sagot ng server: HTTP ' + r.status + '</div>' +
+          '<pre style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(text.slice(0, 3000)) + '</pre>');
+      }
+      const ch2 = d && typeof d.challenge === 'string' && d.challenge.indexOf('Claim Authorization') >= 0 ? d.challenge : null;
+      if (ch2) {
+        S.challenge = ch2; setStep(1, 'done'); $('btnSign').disabled = false;
+        const pre = $('challengeText');
+        if (pre) { pre.hidden = false; pre.textContent = ch2; }
+        claimMsg('ok', 'Dala rin ng sagot ang <b>claim-authorization challenge</b> — pwede nang pumirma sa hakbang 2 (o kunin muli mamaya para sa sariwang nonce).');
+      }
+    } catch (e) {
+      out(el, note('bad', 'Hindi natapos: ' + esc(msg(e))));
+    }
   }
   function outageCard(addr) {
     const same = addr.toLowerCase() === LAST_KNOWN_ADDRESS.toLowerCase();
-    let h = note('bad', '<b>Hindi nakatanggap ng mabasang sagot ang browser mula sa server ng team.</b> Noong Dis 10, 2026 ay 521/502 ang sagot ng origin nila sa bawat GET — ibig sabihin, down ang mismong aplikasyon, hindi ito bug sa pahinang ito. Subukan ulit kapag bumalik ang site nila.');
+    let h = note('bad', '<b>Hindi nasagot ngayon ang server ng team</b> (HTTP error o walang CORS na sagot). Buhay na muli ang API nila noong Dis 16, 2026 (200 ang GET), kaya malamang pansamantala lang ito o naka-block ang network mo. Subukan ulit.');
     if (same) {
-      h += '<div class="muted small" style="margin:8px 0 4px">Huling nabasang halaga para sa address na ito (mula sa API bago ito bumagsak, Dis 10, 2026):</div>';
+      h += '<div class="muted small" style="margin:8px 0 4px">Huling kumpletong pagbasa ng allocation (mula sa API noong Dis 10, 2026):</div>';
       h += statsCard(LAST_KNOWN);
     } else {
-      h += '<p class="muted small" style="margin:8px 0 0">Walang naka-tablang halaga para sa address na ito. Naghihintay lamang tayo sa server nila.</p>';
+      h += '<p class="muted small" style="margin:8px 0 0">Walang naka-tablang halaga para sa address na ito. Subukan muli mamaya.</p>';
     }
     return h;
   }
@@ -509,19 +551,26 @@ footer{font-size:.8rem;color:var(--muted)}
     resetFlow();
     const addr = currentAddress();
     if (!addr || !ethers.isAddress(addr)) { claimMsg('warn', 'Ilagay muna ang totoong address sa hakbang 1.'); return; }
-    claimMsg('info', 'Kumukuha ng challenge mula sa server ng team …');
+    claimMsg('info', 'Kinukuha ang claim-authorization challenge (GET /api/v1/airdropChallenge) …');
     try {
       const r = await fetch(API + '/airdropChallenge?address=' + addr, { cache: 'no-store' });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const d = await r.json();
+      const text = await r.text();
+      if (!r.ok) {
+        let em = 'HTTP ' + r.status;
+        try { em = JSON.parse(text).message || em; } catch (e) { /* hindi JSON */ }
+        throw new Error(em);
+      }
+      const d = JSON.parse(text);
       const ch = typeof d === 'string' ? d : (d && (d.challenge || d.message || d.data));
       if (typeof ch !== 'string' || !ch) throw new Error('walang challenge sa sagot: ' + JSON.stringify(d).slice(0, 160));
       S.challenge = ch;
       setStep(1, 'done');
       $('btnSign').disabled = false;
-      claimMsg('ok', 'Nakuha ang challenge: <code>' + esc(ch) + '</code> ' + (S.signer ? 'Susunod: “2 · Pirmahan”.' : 'Kailangang nakonekta ang wallet para pumirma (taas ng pahina).'));
+      const pre = $('challengeText'); pre.hidden = false; pre.textContent = ch;
+      const exp = /Expires At: (\d+)/.exec(ch);
+      claimMsg('ok', 'Nakuha ang challenge' + (exp ? ' — puede hanggang ' + esc(utc(exp[1])) : '') + '. ' + (S.signer ? 'Susunod: “2 · Pirmahan”.' : 'Kailangang nakonekta ang wallet para pumirma (taas ng pahina).'));
     } catch (e) {
-      claimMsg('bad', 'Hindi nakuha ang challenge: ' + esc(msg(e)) + (isServerDown(msg(e)) ? ' — down ang server ng team (521/502, o walang CORS na sagot); hindi ito bug sa pahinang ito.' : ''));
+      claimMsg('bad', 'Hindi nakuha ang challenge: ' + esc(msg(e)) + (/no airdrop allocation/i.test(msg(e)) ? ' — ayon sa server, walang allocation ang address na ito.' : (isServerDown(msg(e)) ? ' — down o hindi nasagot ang server; hindi ito bug sa pahinang ito.' : '')));
     }
   }
 
@@ -536,27 +585,16 @@ footer{font-size:.8rem;color:var(--muted)}
       S.challengeSig = await S.signer.signMessage(S.challenge);
       setStep(2, 'done');
       $('btnProof').disabled = false;
-      claimMsg('ok', 'Napirmahan ng <span class="mono">' + esc(S.walletAddress) + '</span>. Piliin ang endpoint sa hakbang 3, saka humiling ng proof — isang request bawat click.');
+      claimMsg('ok', 'Napirmahan ng <span class="mono">' + esc(S.walletAddress) + '</span>. Susunod: maglagay ng recaptchaToken sa hakbang 3 (kung hihingin ng server), saka pindutin ang “3 · Humiling ng proof” — isang request bawat click.');
     } catch (e) {
       claimMsg('bad', 'Hindi napirmahan: ' + esc(msg(e)));
     } finally { b.disabled = false; }
   }
 
-  function endpoint() {
-    let v = $('epInput').value.trim();
-    if (!v) v = $('epSel').value;
-    if (!v) return '';
-    if (/^https?:\/\//i.test(v)) return v;
-    return ORIGIN + (v.indexOf('/api/') === 0 ? v : '/api/v1' + (v.charAt(0) === '/' ? '' : '/') + v);
-  }
-  function requestBody(shape) {
-    const sig = S.challengeSig, ch = S.challenge, addr = S.address;
-    if (shape === 'wallet') return { wallet: addr, challenge: ch, signature: sig };
-    const o = { address: addr };
-    if (shape === 'sig') o.signature = sig;
-    else if (shape === 'msg') { o.message = ch; o.signature = sig; }
-    else { o.challenge = ch; o.signature = sig; }
-    return o;
+  // Body ng POST /airdropChallenge — ang totoong schema mula sa Joi validation ng live na server
+  // ({"body.recaptchaToken" is required}, 32–4096 alphanumeric/-/_; CAPTCHA ang sinusuri bago ang pirma).
+  function claimBody(rc) {
+    return { address: S.address, challenge: S.challenge, signature: S.challengeSig, recaptchaToken: rc || '' };
   }
   function maskSig(o) {
     const r = {};
@@ -676,38 +714,45 @@ footer{font-size:.8rem;color:var(--muted)}
 
   async function requestProof() {
     const b = $('btnProof'); b.disabled = true;
-    const ep = endpoint(), body = requestBody($('bodySel').value);
+    const body = claimBody($('rcInput').value.trim());
     S.proof = null; $('btnSim').disabled = true; $('btnSend').disabled = true; out($('proofInfo'), '');
     const raw = $('proofRaw'); raw.hidden = false;
-    const request = 'POST ' + ep + '\n' + JSON.stringify(maskSig(body), null, 2);
-    let status = 0, text = '';
+    const request = 'POST ' + ORIGIN + EP_CLAIM + '\n' + JSON.stringify(maskSig(body), null, 2);
     try {
       raw.textContent = request + '\n\nnaghihintay ng sagot …';
-      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      status = r.status; text = await r.text();
-      raw.textContent = request + '\n\nsagot: HTTP ' + status + '\n' + text.slice(0, 4000);
-      let d = null;
-      try { d = JSON.parse(text); } catch (e) { d = null; }
+      const r = await fetch(API + '/airdropChallenge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const text = await r.text();
+      raw.textContent = request + '\n\nsagot: HTTP ' + r.status + '\n' + text.slice(0, 4000);
+      let d = null; try { d = JSON.parse(text); } catch (e) { /* hindi JSON */ }
+      const em = d && d.message ? String(d.message) : '';
+      if (!r.ok) {
+        let extra = '';
+        if (/captcha/i.test(em)) extra = ' — tinanggihan ang recaptchaToken: kailangan ng totoong token mula sa mismong opisyal na site, sariwa (humigit-kumulang 2 minuto) at isa lang ang paggamit.';
+        else if (/signature/i.test(em)) extra = ' — hindi tugma ang pirma sa address/challenge: kunin muli ang challenge (hakbang 1) at pirmahan ulit (hakbang 2).';
+        else if (/challenge/i.test(em)) extra = ' — paso o hindi tugma ang challenge: kunin muli (hakbang 1).';
+        claimMsg('bad', 'Tumanggi ang server (HTTP ' + r.status + '): <b>' + esc(em || text.slice(0, 160)) + '</b>' + extra);
+        return;
+      }
       const ex = extractProof(d === null ? text : d);
       if (!ex.proof) {
         setStep(3, 'active');
-        claimMsg('warn', 'Sumagot ang server (HTTP ' + status + ') pero <b>walang pirma (proof)</b> sa sagot. Iba ang endpoint o ang anyo ng body — tingnan ang raw na sagot at ang gabay sa ibaba.');
+        claimMsg('warn', 'Tinanggap ang request (HTTP ' + r.status + ') pero walang 65-byte na proof sa sagot. Tingnan ang raw na sagot sa ibaba: kung “claim submitted” o katulad ang sabi, basahin muli ang status sa hakbang 1; kung may proof na hiwalay ibinigay ang server o ang team, i-paste ito sa hakbang 4.');
         return;
       }
-      claimMsg('info', 'May pirma sa sagot. Tinitiyak ang payload (amount, nonce, timestamp) …');
+      claimMsg('info', 'May proof sa sagot. Tinitiyak ang payload (amount, nonce, timestamp) …');
       const p = await resolvePayload(ex);
       if (!p) {
-        claimMsg('warn', 'May pirma, pero <b>hindi tugma ang payload</b> sa allocation mo' + (ex.missing.length ? ' (kulang: ' + ex.missing.join(', ') + ')' : '') + '. Kailangang eksaktong amount, nonce at timestamp ng pirmadong payload — ilagay ang tatlo sa hakbang 4.');
+        claimMsg('warn', 'May proof, pero <b>hindi tugma ang payload</b> sa allocation mo' + (ex.missing.length ? ' (kulang: ' + ex.missing.join(', ') + ')' : '') + '. Ilagay ang eksaktong amount, nonce at timestamp sa hakbang 4.');
         return;
       }
       S.proof = { proof: ex.proof, amount: p.amount, nonce: p.nonce, timestamp: p.timestamp };
       setStep(3, 'done');
-      out($('proofInfo'), proofInfo(S.proof, status, p.inferred));
+      out($('proofInfo'), proofInfo(S.proof, r.status, p.inferred));
       $('btnSim').disabled = false;
       claimMsg('ok', 'Nakuha ang proof. Pindutin ang “4 · Suriin” para subukan ang claim nang walang gagastusin.');
     } catch (e) {
       raw.textContent = request + '\n\nhindi nakaabot: ' + msg(e);
-      claimMsg('bad', 'Hindi nakaabot sa endpoint na ito: ' + esc(msg(e)) + '. Malamang hindi ito ang totoong endpoint o down ang server.');
+      claimMsg('bad', 'Hindi nakaabot sa server: ' + esc(msg(e)) + '.');
     } finally { b.disabled = false; }
   }
 
@@ -831,7 +876,7 @@ footer{font-size:.8rem;color:var(--muted)}
       const text = [
         'Hello Orochi Network team,',
         '',
-        'I have an $ON airdrop allocation that I cannot claim: tge.orochi.network and its API have not been responding. Could you please sign my airdrop proof with the operator key?',
+        'I have an $ON airdrop allocation that I cannot claim: the claim flow on tge.orochi.network requires a reCAPTCHA token and it does not complete for me. Could you please sign my airdrop proof with the operator key so I can claim directly on the ONAirdrop contract?',
         '',
         'Beneficiary (msg.sender): ' + S.address,
         'Amount: ' + amt + ' ON (wei: ' + amount + ')',
@@ -870,9 +915,6 @@ footer{font-size:.8rem;color:var(--muted)}
 
   // ---- init ----
   function wire() {
-    const sel = $('epSel');
-    ENDPOINT_CANDIDATES.forEach((p) => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
-    sel.addEventListener('change', () => { if (sel.value) $('epInput').value = sel.value; });
     $('btnConnect').addEventListener('click', openWallets);
     $('btnRead').addEventListener('click', () => setAddress($('addrInput').value.trim()));
     $('addrInput').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') setAddress($('addrInput').value.trim()); });
@@ -903,7 +945,7 @@ footer{font-size:.8rem;color:var(--muted)}
     setAddress(start);
     allocation();
   }
-  window.__ON_TOOL__ = { extractProof, resolvePayload, requestBody, endpoint, toWei, normalizeProof, digestFor, recoverOf, encodedPayload };
+  window.__ON_TOOL__ = { extractProof, resolvePayload, claimBody, ep: { avail: EP_AVAIL, claim: EP_CLAIM }, toWei, normalizeProof, digestFor, recoverOf, encodedPayload };
   init();
 })();</script>
 </body>
