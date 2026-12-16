@@ -163,10 +163,16 @@ footer{font-size:.8rem;color:var(--muted)}
   <div class="grid" style="margin-bottom:8px">
     <div class="stack" style="gap:4px">
       <label for="rcInput">recaptchaToken (mula sa opisyal na site; 32–4096 na alphanumeric/-/_)</label>
-      <input type="text" id="rcInput" placeholder="03AGdBq2… kopyahin mula sa F12 ng tge.orochi.network" spellcheck="false" autocomplete="off">
+      <input type="text" id="rcInput" placeholder="03AGdBq2… i-paste dito — awtomatikong isusumite agad" spellcheck="false" autocomplete="off">
     </div>
   </div>
-  <p class="muted small" style="margin:0 0 10px">Totoong schema ng POST (beripikado sa live na API): <code>{address, challenge, signature, recaptchaToken}</code> papunta sa <code>/api/v1/airdropChallenge</code>. Sinusuri muna ng server ang CAPTCHA bago ang pirma. Ang token ay galing sa reCAPTCHA ng mismong site — single-use at humigit-kumulang 2 minuto ang bisa: sa opisyal na site, F12 → Network → filter na “airdropChallenge” → i-click ang POST request → Payload → kopyahin ang recaptchaToken, i-paste dito, saka pindutin agad ang “3 · Humiling ng proof”. Kung walang makuha o palaging tumatanggi: doon na sa opisyal na site gawin ang buong claim — kung may error doon, i-screenshot ang Console/Network at i-upload dito.</p>
+  <p class="muted small" style="margin:0 0 6px">Totoong schema ng POST (beripikado sa live na API): <code>{address, challenge, signature, recaptchaToken}</code> papunta sa <code>/api/v1/airdropChallenge</code>; sinusuri muna ng server ang CAPTCHA bago ang pirma. Ang token ay nagmumula lang sa mismong domain nila — sinubukan natin: sa ibang origin, tinatanggihan mismo ng Google ang pag-issue ng token (“Invalid site key”), kaya walang kayang i-mint ng token ang pahinang ito. Dalawang paraan para makuha ito (single-use, humigit-kumulang 2 minuto ang bisa): <b>(1)</b> sa opisyal na site, F12 → Network → filter na “airdropChallenge” → i-click ang POST request → Payload → kopyahin ang recaptchaToken; <b>(2)</b> i-paste ang snippet sa Console (F12) ng <code>tge.orochi.network</code> — lalabas ang prompt na may token. Kung “CAPTCHA validation failed” pa rin ang sagot sa totoong token, iba ang site key o action na tinitingnan ng backend — gamitin ang paraan (1), na galing mismo sa claim flow nila.</p>
+  <div class="row" style="margin-bottom:10px">
+    <button id="btnOpenSite">Buksan ang opisyal na site</button>
+    <button id="btnSnippet">Kopyahin ang snippet (para sa Console nila)</button>
+    <span id="snipOut" class="muted small"></span>
+  </div>
+  <pre id="snipPre" hidden>(function(){var k=null;performance.getEntriesByType('resource').forEach(function(e){var m=/recaptcha\/api\.js\?render=([A-Za-z0-9_-]+)/.exec(e.name);if(m){k=m[1]}});k=k||prompt('reCAPTCHA site key:', '6LeR1jwqAAAAAGQj948vq0gLTMO7QITAZCWR-K3U');var go=function(){grecaptcha.ready(function(){grecaptcha.execute(k,{action:'submit'}).then(function(t){prompt('I-copy ang recaptchaToken (Ctrl+C):',t)},function(e){alert('Error: '+(e&amp;&amp;(e.message||e)||e))})})};if(window.grecaptcha){go()}else{var s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?render='+k;document.head.appendChild(s);var t0=Date.now();(function w(){if(!window.grecaptcha){if(Date.now()-t0&lt;10000){setTimeout(w,300)}else{alert('Hindi na-load ang reCAPTCHA. Patakbuhin ito sa tab ng tge.orochi.network.')}}else{go()}})()}})()</pre>
   <div class="row" style="margin-bottom:12px">
     <button id="btnProof" disabled>3 · Humiling ng proof (isang request)</button>
     <button id="btnSim" disabled>4 · Suriin ang proof (simulate)</button>
@@ -250,7 +256,7 @@ footer{font-size:.8rem;color:var(--muted)}
     'function getTokenAddress() view returns (address)'];
   const API = 'https://tge.orochi.network/api/v1';
   const ORIGIN = 'https://tge.orochi.network';
-  const BUILT_AT = '2026-12-16 03:36 UTC';
+  const BUILT_AT = '2026-12-16 03:57 UTC';
   const PUBLIC_RPC = ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org',
     'https://gateway.tenderly.co/public/mainnet'];
   // Confirmed by probing the live API (2026-12-16): both routes answer GET (challenge text)
@@ -596,6 +602,27 @@ footer{font-size:.8rem;color:var(--muted)}
   function claimBody(rc) {
     return { address: S.address, challenge: S.challenge, signature: S.challengeSig, recaptchaToken: rc || '' };
   }
+  // Ang token ay dapat minted sa mismong tge.orochi.network (ang Google mismo ang tumatanggi sa ibang
+  // origin — nasubukan noong Dis 16, 2026: "Invalid site key" mula sa orochi.network). Kaya: (1) awtomatikong
+  // isusumite ang request sa sandaling mai-paste ang token sa rcInput (single-use, ~2 minuto ang bisa),
+  // at (2) may kopyahin na console snippet na gumagawa ng token sa mismong site nila.
+  function autoProofOnToken() {
+    const v = $('rcInput').value.trim();
+    if (!/^[A-Za-z0-9_-]{32,4096}$/.test(v)) return;
+    if (!S.challenge || !S.challengeSig) { claimMsg('warn', 'May token na, pero kailangan munang kunin ang challenge (hakbang 1) at pumirma ng wallet (hakbang 2).'); return; }
+    if (!$('btnProof').disabled) requestProof();
+  }
+  async function copySnippet() {
+    const pre = $('snipPre');
+    if (!pre || !pre.textContent) return;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      out($('snipOut'), 'Nakopya — i-paste sa Console (F12) ng tab ng tge.orochi.network.');
+    } catch (e) {
+      pre.hidden = false; pre.scrollIntoView();
+      out($('snipOut'), 'Hindi awtomatikong nakopya sa browser na ito — sikatin ang kahon sa ibaba at kopyahin nang mano-mano.');
+    }
+  }
   function maskSig(o) {
     const r = {};
     Object.keys(o).forEach((k) => {
@@ -922,6 +949,9 @@ footer{font-size:.8rem;color:var(--muted)}
     $('btnChallenge').addEventListener('click', getChallenge);
     $('btnSign').addEventListener('click', signChallenge);
     $('btnProof').addEventListener('click', requestProof);
+    $('rcInput').addEventListener('input', autoProofOnToken);
+    $('btnOpenSite').addEventListener('click', () => window.open(ORIGIN + '/', '_blank', 'noopener'));
+    $('btnSnippet').addEventListener('click', copySnippet);
     $('btnSim').addEventListener('click', () => runSim(S.proof, $('proofInfo'), $('btnSend')));
     $('btnSend').addEventListener('click', () => sendClaim(S.proof, $('proofInfo'), $('btnSend')));
     $('btnMSim').addEventListener('click', () => {
